@@ -1,0 +1,46 @@
+name: Native architecture and container checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/native.yml, bench/native.py]
+permissions:
+  contents: read
+jobs:
+  native:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install verified Blood release and choose JDK 21
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$(uname -m)" in
+            aarch64)
+              arch=arm64
+              hash=248d179c4d42c238a05ab8508b5de2c9ee32782290532274e8056393e46d1e90
+              echo "$JAVA_HOME_21_ARM64/bin" >> "$GITHUB_PATH"
+              ;;
+            x86_64)
+              arch=x86_64
+              hash=1ed9c1a22f26a5de04901a0cd2ac4e5dc86fc74dc1151231d30cc01f88a1b9c8
+              echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+              ;;
+            *) exit 1 ;;
+          esac
+          mkdir "$RUNNER_TEMP/blood-tools"
+          cd "$RUNNER_TEMP/blood-tools"
+          curl --retry 3 -fsSL "https://github.com/anomalyco/blood/releases/download/v0.0.19/blood-0.0.19-linux-$arch.tar.gz" -o blood.tgz
+          echo "$hash  blood.tgz" | sha256sum -c -
+          tar -xzf blood.tgz
+          echo "$PWD" >> "$GITHUB_PATH"
+      - name: Compile, verify and test native workers and isolated containers
+        run: python3 -u -m bench.native
