@@ -1,0 +1,41 @@
+--- src/dispatch.mjs
++++ build/bounded.mjs
+@@ -81,10 +81,34 @@
+       stats[i+4] = Math.max(stats[i+4], ++stats[i+5]);
+     } else stats[i+5] = 0;
+   }
+-  let out = '';
+-  for (let i = 0; i < stats.length; i += 6)
+-    if (stats[i]) out += i/6 + ' ' + stats.subarray(i, i+5).join(' ') + '\n';
+-  return out;
++  // Bound serialization space regardless of the number of active tenants.
++  const block = Buffer.allocUnsafe(65536);
++  let used = 0;
++  function flush() {
++    for (let p = 0; p < used;) p += writeSync(1, block, p, used - p);
++    used = 0;
++  }
++  function field(x, separator) {
++    const start = used;
++    do {
++      block[used++] = 48 + x % 10;
++      x = Math.floor(x / 10);
++    } while (x);
++    for (let l = start, r = used - 1; l < r; l++, r--) {
++      const a = block[l];
++      block[l] = block[r];
++      block[r] = a;
++    }
++    block[used++] = separator;
++  }
++  for (let i = 0; i < stats.length; i += 6) {
++    if (!stats[i]) continue;
++    if (used + 128 > block.length) flush();
++    field(i / 6, 32);
++    for (let j = 0; j < 5; j++) field(stats[i+j], j === 4 ? 10 : 32);
++  }
++  flush();
++  return '';
+ }
+ for (;;) {
+   const op = next();

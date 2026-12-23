@@ -1,0 +1,276 @@
+{
+  "machine": {
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "arch": "x86_64",
+    "model": "AMD EPYC 9V74 80-Core Processor",
+    "cpus": [
+      7
+    ],
+    "utc": "2026-12-23T13:09:39+00:00"
+  },
+  "commands": {
+    "Java": [
+      "java",
+      "-Xms16m",
+      "-Xmx32m",
+      "-XX:+UseSerialGC",
+      "-cp",
+      "build",
+      "Dispatch"
+    ],
+    "JavaScript": [
+      "node",
+      "build/tuning/bounded.mjs"
+    ]
+  },
+  "cases": {
+    "flood": {
+      "seed": 1337,
+      "kind": "T",
+      "size": 262144,
+      "units": 2500000,
+      "bytes": 82604126,
+      "input": "b7858bf32b0e20afa6b89ee85c7b9d54ea70d36e097467f3ffe40ba004e7dbcf",
+      "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+      "answers": null
+    }
+  },
+  "samples": [
+    {
+      "language": "JavaScript",
+      "case": "flood",
+      "round": 1,
+      "capMiB": 0,
+      "wallMs": 2396.30379,
+      "cpuMs": 2391.932,
+      "peakKiB": 58928,
+      "exit": 0,
+      "overLimit": false,
+      "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+      "status": "ok"
+    },
+    {
+      "language": "JavaScript",
+      "case": "flood",
+      "round": 1,
+      "capMiB": 64,
+      "wallMs": 1903.0155,
+      "cpuMs": 1821.704,
+      "peakKiB": 58644,
+      "exit": 0,
+      "overLimit": false,
+      "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+      "status": "ok"
+    },
+    {
+      "language": "Java",
+      "case": "flood",
+      "round": 1,
+      "capMiB": 128,
+      "wallMs": 3362.65475,
+      "cpuMs": 3184.557,
+      "peakKiB": 65108,
+      "exit": 0,
+      "overLimit": false,
+      "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+      "status": "ok"
+    },
+    {
+      "language": "Java",
+      "case": "flood",
+      "round": 1,
+      "capMiB": 0,
+      "wallMs": 2688.37492,
+      "cpuMs": 2675.086,
+      "peakKiB": 62252,
+      "exit": 0,
+      "overLimit": false,
+      "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+      "status": "ok"
+    },
+    {
+      "language": "JavaScript",
+      "case": "flood",
+      "round": 1,
+      "capMiB": 128,
+      "wallMs": 1487.4281,
+      "cpuMs": 1435.226,
+      "peakKiB": 58724,
+      "exit": 0,
+      "overLimit": false,
+      "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+      "status": "ok"
+    },
+    {
+      "language": "Java",
+      "case": "flood",
+      "round": 1,
+      "capMiB": 64,
+      "wallMs": 3019.52541,
+      "cpuMs": 2884.716,
+      "peakKiB": 65088,
+      "exit": 0,
+      "overLimit": false,
+      "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+      "status": "ok"
+    },
+    {
+      "language": "JavaScript",
+      "case": "flood",
+      "round": 2,
+      "capMiB": 128,
+      "wallMs": 1635.44276,
+      "cpuMs": 1581.362,
+      "peakKiB": 57956,
+      "exit": 0,
+      "overLimit": false,
+      "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+      "status": "ok"
+    },
+    {
+      "language": "JavaScript",
+      "case": "flood",
+      "round": 2,
+      "capMiB": 0,
+      "wallMs": 3048.50727,
+      "cpuMs": 3034.071,
+      "peakKiB": 59112,
+      "exit": 0,
+      "overLimit": false,
+      "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+      "status": "ok"
+    },
+    {
+      "language": "JavaScript",
+      "case": "flood",
+      "round": 2,
+      "capMiB": 64,
+      "wallMs": 3048.12937,
+      "cpuMs": 2895.324,
+      "peakKiB": 58268,
+      "exit": 0,
+      "overLimit": false,
+      "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+      "status": "ok"
+    },
+    {
+      "language": "Java",
+      "case": "flood",
+      "round": 2,
+      "capMiB": 128,
+      "wallMs": 4285.17855,
+      "cpuMs": 4118.301,
+      "peakKiB": 65108,
+      "exit": 0,
+      "overLimit": false,
+      "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+      "status": "ok"
+    },
+    {
+      "language": "Java",
+      "case": "flood",
+      "round": 2,
+      "capMiB": 0,
+      "wallMs": 10589.96165,
+      "cpuMs": 10457.895,
+      "peakKiB": 65088,
+      "exit": 0,
+      "overLimit": false,
+      "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+      "status": "ok"
+    },
+    {
+      "language": "Java",
+      "case": "flood",
+      "round": 2,
+      "capMiB": 64,
+      "wallMs": 19927.86685,
+      "cpuMs": 18071.403,
+      "peakKiB": 64860,
+      "exit": 0,
+      "overLimit": false,
+      "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+      "status": "ok"
+    },
+    {
+      "language": "Java",
+      "case": "flood",
+      "round": 3,
+      "capMiB": 64,
+      "wallMs": 7233.74073,
+      "cpuMs": 6773.615,
+      "peakKiB": 62224,
+      "exit": 0,
+      "overLimit": false,
+      "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+      "status": "ok"
+    },
+    {
+      "language": "JavaScript",
+      "case": "flood",
+      "round": 3,
+      "capMiB": 64,
+      "wallMs": 2589.57386,
+      "cpuMs": 2471.665,
+      "peakKiB": 58748,
+      "exit": 0,
+      "overLimit": false,
+      "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+      "status": "ok"
+    },
+    {
+      "language": "JavaScript",
+      "case": "flood",
+      "round": 3,
+      "capMiB": 0,
+      "wallMs": 1683.41627,
+      "cpuMs": 1678.714,
+      "peakKiB": 58812,
+      "exit": 0,
+      "overLimit": false,
+      "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+      "status": "ok"
+    },
+    {
+      "language": "JavaScript",
+      "case": "flood",
+      "round": 3,
+      "capMiB": 128,
+      "wallMs": 4375.98886,
+      "cpuMs": 4079.788,
+      "peakKiB": 59056,
+      "exit": 0,
+      "overLimit": false,
+      "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+      "status": "ok"
+    },
+    {
+      "language": "Java",
+      "case": "flood",
+      "round": 3,
+      "capMiB": 0,
+      "wallMs": 12027.82908,
+      "cpuMs": 11948.369,
+      "peakKiB": 62660,
+      "exit": 0,
+      "overLimit": false,
+      "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+      "status": "ok"
+    },
+    {
+      "language": "Java",
+      "case": "flood",
+      "round": 3,
+      "capMiB": 128,
+      "wallMs": 17119.88624,
+      "cpuMs": 16118.177,
+      "peakKiB": 63048,
+      "exit": 0,
+      "overLimit": false,
+      "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+      "status": "ok"
+    }
+  ],
+  "complete": true
+}

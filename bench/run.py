@@ -83,14 +83,14 @@ def check():
     return dict(randomRoutes=800, telemetryRows=91020, mixedBatches=80, fixedExample=True)
 
 
-def sample(name, case, meta, cap, cpu):
-    file, report = Path("build/answer"), Path("build/meter.json")
+def sample(name, case, meta, cap, cpu, *, work=Path("build"), command=None, folder=DATA):
+    file, report = work/"answer", work/"meter.json"
     report.unlink(missing_ok=True)
-    cmd = ["taskset", "-c", str(cpu), "build/meter", str(cap), str(report), *COMMANDS[name]]
+    cmd = ["taskset", "-c", str(cpu), "build/meter", str(cap), str(report), *(command or COMMANDS[name])]
     meter = os.getenv("UL_ENERGY_UJ")
     def joules():
         return int(Path(meter).read_text()) / 1e6 if meter else None
-    with (DATA/(case+".in")).open("rb") as source, file.open("wb") as dest:
+    with (folder/(case+".in")).open("rb") as source, file.open("wb") as dest:
         before = joules()
         proc = sp.Popen(cmd, stdin=source, stdout=dest, stderr=sp.PIPE, start_new_session=True)
         try:
