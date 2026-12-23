@@ -1,5 +1,6 @@
 """Native controls and Docker resource limits for public Linux runners."""
 
+from datetime import datetime
 import json
 import os
 import random
@@ -19,7 +20,7 @@ def docker(*args):
     return sp.check_output(["docker", *args], text=True, timeout=300).strip()
 
 
-def container(name, meta):
+def container(name, meta, *, probes=None, tuned=False):
     run = COMMANDS[name]
     base, file, entry = {
         "Java": (
@@ -34,6 +35,11 @@ def container(name, meta):
         ),
         "JavaScript": ("node:24-bookworm-slim", run[-1], ["node", "/app/dispatch.mjs"]),
     }.get(name, ("debian:trixie-slim", run[0], ["/app/" + Path(run[0]).name]))
+    if tuned and name == "JavaScript":
+        file = "build/bounded.mjs"
+        entry = ["node", "/app/bounded.mjs"]
+    if tuned and name == "Java":
+        entry[1:1] = ["-Xms16m", "-Xmx32m", "-XX:+UseSerialGC"]
     with tempfile.TemporaryDirectory() as d:
         p = Path(d)
         binary = p / Path(file).name
@@ -46,14 +52,21 @@ def container(name, meta):
         )
         image = docker("build", "-q", d).splitlines()[-1]
         size = int(docker("image", "inspect", "-f", "{{.Size}}", image))
-        row = dict(base=pinned, image=image, imageBytes=size, limits=[])
-        for mib in [64, 128, 256, 512]:
+        row = dict(
+            base=pinned,
+            image=image,
+            imageBytes=size,
+            entry=entry,
+            binary=digest(binary),
+            limits=[],
+        )
+        for mib, cpu, trial in probes or [(m, 1, 1) for m in (64, 128, 256, 512)]:
             cid = docker(
                 "create",
                 "-i",
                 "--read-only",
                 "--network=none",
-                "--cpus=1",
+                f"--cpus={cpu}",
                 f"--memory={mib}m",
                 f"--memory-swap={mib}m",
                 image,
@@ -73,10 +86,23 @@ def container(name, meta):
                 row["limits"].append(
                     dict(
                         mib=mib,
+                        cpus=cpu,
+                        trial=trial,
+                        wallMs=round(
+                            1000
+                            * (
+                                datetime.fromisoformat(state["FinishedAt"])
+                                - datetime.fromisoformat(state["StartedAt"])
+                            ).total_seconds(),
+                            3,
+                        ),
                         exit=state["ExitCode"],
                         oom=state["OOMKilled"],
                         output=output,
-                        ok=proc.returncode == 0 and output == meta["output"],
+                        ok=proc.returncode == 0
+                        and state["ExitCode"] == 0
+                        and not state["OOMKilled"]
+                        and output == meta["output"],
                         diagnostic=proc.stderr.decode(errors="replace")[:160],
                     )
                 )

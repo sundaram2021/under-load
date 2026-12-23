@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [.github/workflows/native.yml, bench/native.py]
+    paths: [.github/workflows/native.yml, bench/native.py, bench/quotas.py]
 permissions:
   contents: read
 jobs:
@@ -46,3 +46,5 @@ jobs:
           echo "$PWD" >> "$GITHUB_PATH"
       - name: Compile, verify and test native workers and isolated containers
         run: python3 -u -m bench.native
+      - name: Check CPU quotas and repeat memory probes
+        run: python3 -u -m bench.quotas
