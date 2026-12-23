@@ -1,0 +1,141 @@
+namespace dispatch
+
+struct Input { buf: std.bytes.Bytes, at: u64 = 0 }
+
+fn Input.line(mut rd: Input) -> str needs { std.sys.Stdio } fails { std.sys.IoError } {
+    while true {
+        let end = rd.buf.view_of().find_byte(rd.at, rd.buf.len(), '\n')
+        if end < rd.buf.len() {
+            let start = rd.at
+            rd.at = end + 1
+            return rd.buf.to_str_range(start, end) ?? ""
+        }
+        rd.buf.consume(rd.at)
+        rd.at = 0
+        if std.sys.Stdio.read_in(mut rd.buf)? == 0 { return "" }
+    }
+    ""
+}
+
+fn number(s: str, mut pos: u64) -> u64 {
+    let v: u64 = 0
+    while pos < s.len() {
+        let c = s.byte(pos)
+        pos += 1
+        if c == 32 { break }
+        v = v * 10 + (c - 48).to_u64()
+    }
+    v
+}
+
+fn index(id: u64, n: u64) -> u64 { id + 2 * (id / n) + n + 3 }
+
+// All incoming edges have the same weight. First discovery is final.
+fn route(grid: [u8], w: u64, start: u64, goal: u64) -> i64 {
+    if grid[start] == 0 || grid[goal] == 0 { return -1 }
+    let free = Vec.with_capacity<u8>(grid.len())
+    for c in grid { free.push(c) }
+    let bins = Vec.with_capacity<Vec<u32>>(10)
+    for _ in 0..10 { bins.push(Vec.new<u32>()) }
+    bins[0].push(start.to_u32())
+    free[start] = 0
+    let live: u64 = 1
+    let dist: u64 = 0
+    while live > 0 {
+        while bins[dist % 10].is_empty() { dist += 1 }
+        let u = (bins[dist % 10].pop() ?? 0).to_u64()
+        if u == goal { return dist.to_i64() }
+        live -= 1
+        let adj: [u64; 4] = [u - 1, u + 1, u - w, u + w]
+        for v in adj {
+            let cost = free[v].to_u64()
+            if cost > 0 {
+                free[v] = 0
+                bins[(dist + cost) % 10].push(v.to_u32())
+                live += 1
+            }
+        }
+    }
+    -1
+}
+
+fn paths(mut rd: Input, n: u64, seed: u64, count: u64, mut out: std.bytes.Bytes)
+    needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let w = n + 2
+    let board = std.bytes.Bytes.zeroed(w * w)
+    let grid = board.slice_mut(0, w * w)
+    let x = seed
+    for i in 0..n * n {
+        x = (x * 48271) % 2147483647
+        grid[index(i, n)] = (x % 11 % 10).to_u8()
+    }
+    for _ in 0..count {
+        let s = rd.line()?
+        let p: u64 = 0
+        let a = index(number(s, mut p), n)
+        let b = index(number(s, mut p), n)
+        let cell = index(number(s, mut p), n)
+        grid[cell] = number(s, mut p).to_u8()
+        out.push_i64(route(grid, w, a, b))
+        out.push_byte('\n')
+    }
+}
+
+struct Stats { total: u64 = 0, sum: u64 = 0, peak: u64 = 0, bad: u64 = 0, streak: u64 = 0, longest: u64 = 0 }
+
+fn replay(mut rd: Input, n: u64, count: u64, mut out: std.bytes.Bytes)
+    needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let rows = Vec.with_capacity<Stats>(n)
+    for _ in 0..n { rows.push(Stats {}) }
+    for _ in 0..count {
+        let s = rd.line()?
+        let p: u64 = 0
+        let id = number(s, mut p)
+        let ms = number(s, mut p)
+        let code = number(s, mut p)
+        if !s[p..].starts_with("/dispatch/") { continue }
+        rows[id].total += 1
+        rows[id].sum += ms
+        if ms > rows[id].peak { rows[id].peak = ms }
+        if ms >= 250 || code >= 500 {
+            rows[id].bad += 1
+            rows[id].streak += 1
+            let run = rows[id].streak
+            if run > rows[id].longest { rows[id].longest = run }
+        } else { rows[id].streak = 0 }
+    }
+    for i in 0..n {
+        let a = rows[i]
+        if a.total > 0 {
+            for v in [i, a.total, a.sum, a.peak, a.bad] {
+                out.push_u64(v)
+                out.push_byte(32)
+            }
+            out.push_u64(a.longest)
+            out.push_byte('\n')
+        }
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let rd = Input { buf: std.bytes.Bytes.new() }
+    let out = std.bytes.Bytes.new()
+    while true {
+        let header = rd.line()?
+        if header.is_empty() { break }
+        let p: u64 = 2
+        if header.starts_with("R ") {
+            let n = number(header, mut p)
+            let seed = number(header, mut p)
+            let count = number(header, mut p)
+            paths(mut rd, n, seed, count, mut out)?
+        } else if header.starts_with("T ") {
+            let n = number(header, mut p)
+            let count = number(header, mut p)
+            replay(mut rd, n, count, mut out)?
+        } else { assert header == "P" }
+        out.push_str(".\n")
+        std.sys.Stdio.write_out(out)?
+        out.clear()
+    }
+}

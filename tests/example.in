@@ -1,0 +1,13 @@
+P
+R 3 7 5
+0 8 0 1
+0 8 8 1
+0 8 8 0
+8 8 8 2
+0 8 5 3
+T 3 5
+0 60 200 /dispatch/trip
+0 250 200 /dispatch/trip
+0 200 100 /other
+0 220 502 /dispatch/trip
+1 212 200 /dispatch/trip
