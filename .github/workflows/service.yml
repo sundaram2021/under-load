@@ -1,0 +1,61 @@
+name: PostgreSQL burst on an otherwise idle runner
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/service.yml]
+permissions:
+  contents: read
+jobs:
+  service:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up the local workers
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/blood-tools"
+          cd "$RUNNER_TEMP/blood-tools"
+          curl --retry 3 -fsSL "https://github.com/anomalyco/blood/releases/download/v0.0.19/blood-0.0.19-linux-x86_64.tar.gz" -o blood.tgz
+          echo "1ed9c1a22f26a5de04901a0cd2ac4e5dc86fc74dc1151231d30cc01f88a1b9c8  blood.tgz" | sha256sum -c -
+          tar -xzf blood.tgz
+          echo "$PWD" >> "$GITHUB_PATH"
+      - name: Build and validate before starting PostgreSQL
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --disable-pip-version-check -r requirements-live.txt
+          .venv/bin/python -u -m bench.run --verify
+      - name: Run the five phases on loopback
+        run: |
+          set -euo pipefail
+          export PATH="$(pg_config --bindir):$PATH"
+          export PGDATA="$RUNNER_TEMP/dispatch-db"
+          export PGPASSWORD="$(openssl rand -hex 24)"
+          initdb --no-locale -E UTF8 --auth-local=trust --auth-host=scram-sha-256 --pwfile=<(printf "%s\n" "$PGPASSWORD") > /dev/null
+          pg_ctl -l "$RUNNER_TEMP/postgres.log" -o "-c listen_addresses=127.0.0.1 -c unix_socket_directories='' -p 55438" start
+          trap 'pg_ctl -m fast stop' EXIT
+          UL_DSN="host=127.0.0.1 port=55438 dbname=postgres" .venv/bin/python -u -m bench.saturation
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json
+          d=json.loads(Path("build/saturation.json").read_text())
+          d['builds']=json.loads(Path("build/builds.json").read_text())
+          b=json.dumps(d,separators=(",",":")).encode()
+          Path("build/hosted.json").write_bytes(b+b"\n")
+          print("TRACE_SHA256",hashlib.sha256(b).hexdigest())
+          for i in range(0,len(b),2800):
+              print("TRACE_PART",i,b[i:i+2800].decode())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: service-traces
+          path: build/hosted.json
+          retention-days: 1

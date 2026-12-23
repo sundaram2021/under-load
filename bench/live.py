@@ -111,7 +111,9 @@ async def service(workers, jobs, cfg):
     ready = a.Queue()
     phases = []
     slow = False
-    max_queue = 32
+    max_queue = getattr(cfg, "queue", 32)
+    db_delay = getattr(cfg, "delay", 0.05)
+    burst = getattr(cfg, "burst", 10)
     outstanding = 0
 
     async def connect():
@@ -121,9 +123,9 @@ async def service(workers, jobs, cfg):
 
     async def dispatch(request):
         nonlocal outstanding
+        body = await request.json()
         if outstanding >= max_queue:
             return web.json_response({"error": "busy"}, status=503)
-        body = await request.json()
         seq = body["id"]
         job = seq % len(jobs)
         outstanding += 1
@@ -133,7 +135,7 @@ async def service(workers, jobs, cfg):
                 db = links[i]
                 async with db.transaction():
                     if slow:
-                        await db.execute("SELECT pg_sleep(0.05)")
+                        await db.execute("SELECT pg_sleep(%s)", (db_delay,))
                     query = await db.execute(
                         "SELECT r.payload FROM routes r JOIN zones z "
                         "ON r.zone=z.id WHERE r.id=%s AND z.enabled",
@@ -183,6 +185,7 @@ async def service(workers, jobs, cfg):
         url = f"http://127.0.0.1:{runner.addresses[0][1]}/route"
         seq = 0
         answered = {}
+        unanswered = set()
         async with aiohttp.ClientSession(
             timeout=aiohttp.ClientTimeout(total=15),
             connector=aiohttp.TCPConnector(limit=128),
@@ -203,11 +206,12 @@ async def service(workers, jobs, cfg):
                             raise ValueError(f"unexpected status {reply.status}")
                         return [reply.status, ms(due), lag]
                 except (aiohttp.ClientConnectionError, TimeoutError):
+                    unanswered.add(idx)
                     return [0, ms(due), lag]
 
             for phase, rate in [
                 ("steady", cfg.rate),
-                ("burst", cfg.rate * 10),
+                ("burst", cfg.rate * burst),
                 ("slow database", cfg.rate),
                 ("disconnect", cfg.rate),
                 ("recovery", cfg.rate),
@@ -224,6 +228,11 @@ async def service(workers, jobs, cfg):
                     pending.append(a.create_task(hit(seq, due)))
                     seq += 1
                 results = await a.gather(*pending)
+                # Client timeouts do not cancel a transaction. Drain pending
+                # work before changing database conditions or checking IDs.
+                async with a.timeout(120):
+                    while outstanding:
+                        await a.sleep(0.01)
                 elapsed = max(ms(start), cfg.seconds * 1000)
                 times = [v for code, v, _ in results if code == 200]
                 phases.append(
@@ -241,18 +250,27 @@ async def service(workers, jobs, cfg):
                         trace=results,
                     )
                 )
+        await runner.cleanup()
+        runner = None
         actual = {
             i: (j, c)
             for i, j, c in await (
                 await admin.execute("SELECT id,job,cost FROM answers")
             ).fetchall()
         }
-        if actual != answered:
-            raise ValueError("committed rows and validated HTTP responses differ")
+        late = sorted(unanswered.intersection(actual))
+        for idx in late:
+            job = idx % len(jobs)
+            if actual[idx] != (job, int(jobs[job][1].splitlines()[0])):
+                raise ValueError(f"incorrect unacknowledged write for request {idx}")
+        if {i: v for i, v in actual.items() if i not in unanswered} != answered:
+            raise ValueError("commit missing for success or present for rejection")
         return dict(
             postgres=admin.info.server_version,
             connections=len(links),
             committed=len(actual),
+            unacknowledged=late,
+            transportFailures=sorted(unanswered),
             phases=phases,
         )
     finally:
