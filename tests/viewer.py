@@ -1,5 +1,7 @@
 """Smoke-test the production build with python3 tests/viewer.py."""
 
+import os
+from pathlib import Path
 import functools
 import http.server
 import shutil
@@ -12,14 +14,17 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+Path("build").mkdir(exist_ok=True)
 server = http.server.ThreadingHTTPServer(
-    ("127.0.0.1", 0), functools.partial(Handler, directory="viewer/dist")
+    ("127.0.0.1", 0),
+    functools.partial(Handler, directory=os.getenv("VIEWER_DIST", "viewer/dist")),
 )
 threading.Thread(target=server.serve_forever, daemon=True).start()
 with sync_playwright() as p:
     b = p.chromium.launch(
         executable_path=shutil.which("chromium-headless-shell")
-        or shutil.which("chromium"),
+        or shutil.which("chromium")
+        or shutil.which("google-chrome"),
         args=["--no-sandbox", "--disable-dev-shm-usage"],
     )
     for width, height in [(1440, 980), (390, 844), (320, 740)]:
@@ -43,17 +48,28 @@ with sync_playwright() as p:
                 "document.documentElement.scrollWidth<=window.innerWidth"
             ), which
 
-        for i in range(6):
+        for i in range(9):
             click(f'[data-group="{i}"]')
-            for sel in ("case", "metric", "phase"):
+            for sel in ("case", "metric", "traffic", "phase", "arch", "runset"):
                 for item in page.locator("[data-" + sel + "]").all():
                     click(
                         "[data-" + sel + '="' + item.get_attribute("data-" + sel) + '"]'
                     )
+            if i == 0:
+                assert "16,777,216" in page.locator("#panel").inner_text()
+            if i == 6:
+                assert page.locator("tbody tr").count() == 16
+            if i == 7:
+                assert page.locator("tbody tr").count() == 21
+                page.screenshot(path=f"build/docker-{width}.png")
+            if i == 8:
+                assert page.locator("svg.trend").count() == 7
         click('[data-page="Findings"]')
-        assert page.locator("aside").count() == 5
+        assert page.locator("aside").count() >= 8
         click('[data-page="Method"]')
-        assert page.locator(".downloads a").count() == 5
+        assert page.locator(".downloads a").count() == len(
+            list(Path("results").glob("*.json"))
+        )
         with page.expect_download() as d:
             page.locator(".downloads a").first.click()
         assert d.value.suggested_filename.endswith(".json")

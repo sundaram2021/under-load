@@ -1,0 +1,184 @@
+{
+  "machine": {
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "arch": "x86_64",
+    "model": "AMD EPYC 9V74 80-Core Processor",
+    "cpus": [
+      1,
+      2
+    ],
+    "utc": "2026-12-23T13:16:15+00:00"
+  },
+  "changes": [
+    {
+      "language": "Blood",
+      "cutoff": 250,
+      "buildMs": 7233.762380999906,
+      "buildAndTestMs": 7244.321599999694
+    },
+    {
+      "language": "Blood",
+      "cutoff": 251,
+      "buildMs": 4431.187838999904,
+      "buildAndTestMs": 4433.837290999691
+    },
+    {
+      "language": "Blood",
+      "cutoff": 252,
+      "buildMs": 4380.95182699999,
+      "buildAndTestMs": 4390.766664999774
+    },
+    {
+      "language": "Blood",
+      "cutoff": 253,
+      "buildMs": 3959.882905000086,
+      "buildAndTestMs": 4071.4439490002405
+    },
+    {
+      "language": "C++",
+      "cutoff": 250,
+      "buildMs": 6204.895687999851,
+      "buildAndTestMs": 6224.638695000067
+    },
+    {
+      "language": "C++",
+      "cutoff": 251,
+      "buildMs": 4297.093598999709,
+      "buildAndTestMs": 4309.964101999867
+    },
+    {
+      "language": "C++",
+      "cutoff": 252,
+      "buildMs": 3516.0634479998407,
+      "buildAndTestMs": 3529.8573820000456
+    },
+    {
+      "language": "C++",
+      "cutoff": 253,
+      "buildMs": 2339.050878999842,
+      "buildAndTestMs": 2346.367864000058
+    },
+    {
+      "language": "Go",
+      "cutoff": 250,
+      "buildMs": 706.80864499991,
+      "buildAndTestMs": 711.3305889997719
+    },
+    {
+      "language": "Go",
+      "cutoff": 251,
+      "buildMs": 1029.3362780003008,
+      "buildAndTestMs": 1033.9733650002927
+    },
+    {
+      "language": "Go",
+      "cutoff": 252,
+      "buildMs": 732.3354780000955,
+      "buildAndTestMs": 755.4679539998688
+    },
+    {
+      "language": "Go",
+      "cutoff": 253,
+      "buildMs": 909.5752670000365,
+      "buildAndTestMs": 920.9368360002372
+    },
+    {
+      "language": "Java",
+      "cutoff": 250,
+      "buildMs": 3942.847091999738,
+      "buildAndTestMs": 4224.568583999826
+    },
+    {
+      "language": "Java",
+      "cutoff": 251,
+      "buildMs": 3399.3764329998157,
+      "buildAndTestMs": 3582.00853299968
+    },
+    {
+      "language": "Java",
+      "cutoff": 252,
+      "buildMs": 3016.1626729995987,
+      "buildAndTestMs": 3181.3581699998394
+    },
+    {
+      "language": "Java",
+      "cutoff": 253,
+      "buildMs": 2678.244602999712,
+      "buildAndTestMs": 3085.13072300002
+    },
+    {
+      "language": "JavaScript",
+      "cutoff": 250,
+      "buildMs": null,
+      "buildAndTestMs": 292.701599999873
+    },
+    {
+      "language": "JavaScript",
+      "cutoff": 251,
+      "buildMs": null,
+      "buildAndTestMs": 253.57092499962164
+    },
+    {
+      "language": "JavaScript",
+      "cutoff": 252,
+      "buildMs": null,
+      "buildAndTestMs": 212.48727800002598
+    },
+    {
+      "language": "JavaScript",
+      "cutoff": 253,
+      "buildMs": null,
+      "buildAndTestMs": 328.1657200000154
+    },
+    {
+      "language": "Python",
+      "cutoff": 250,
+      "buildMs": null,
+      "buildAndTestMs": 96.94849799961958
+    },
+    {
+      "language": "Python",
+      "cutoff": 251,
+      "buildMs": null,
+      "buildAndTestMs": 33.23819499973979
+    },
+    {
+      "language": "Python",
+      "cutoff": 252,
+      "buildMs": null,
+      "buildAndTestMs": 49.631057000169676
+    },
+    {
+      "language": "Python",
+      "cutoff": 253,
+      "buildMs": null,
+      "buildAndTestMs": 29.937622000034025
+    },
+    {
+      "language": "Rust",
+      "cutoff": 250,
+      "buildMs": 1943.0591089999325,
+      "buildAndTestMs": 1945.918356999755
+    },
+    {
+      "language": "Rust",
+      "cutoff": 251,
+      "buildMs": 2680.815499000346,
+      "buildAndTestMs": 2696.5162420001434
+    },
+    {
+      "language": "Rust",
+      "cutoff": 252,
+      "buildMs": 2528.762530000222,
+      "buildAndTestMs": 2531.1120800001845
+    },
+    {
+      "language": "Rust",
+      "cutoff": 253,
+      "buildMs": 1028.639910000038,
+      "buildAndTestMs": 1032.1129330000076
+    }
+  ],
+  "complete": true
+}

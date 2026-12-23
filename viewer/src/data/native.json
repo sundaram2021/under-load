@@ -1,0 +1,1907 @@
+{
+  "schema": 1,
+  "runners": {
+    "x86_64": {
+      "job": 158626022051,
+      "machine": {
+        "os": "Linux",
+        "kernel": "7.0.0-1020-azure",
+        "arch": "x86_64",
+        "model": "AMD EPYC 9V45 96-Core Processor",
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "utc": "2026-12-23T13:34:40+00:00"
+      },
+      "cases": {
+        "city": {
+          "seed": 1337,
+          "kind": "R",
+          "size": 384,
+          "units": 6,
+          "bytes": 134,
+          "input": "66cac8a111535962e5c5fd1623dd3d476233c2df5b0b233912426c54ca16c65e",
+          "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+          "answers": [
+            "2364",
+            "2437",
+            "2371",
+            "2163",
+            "2438",
+            "2242"
+          ]
+        },
+        "flood": {
+          "seed": 1337,
+          "kind": "T",
+          "size": 262144,
+          "units": 2500000,
+          "bytes": 82604126,
+          "input": "b7858bf32b0e20afa6b89ee85c7b9d54ea70d36e097467f3ffe40ba004e7dbcf",
+          "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+          "answers": null
+        }
+      },
+      "checks": {
+        "randomRoutes": 800,
+        "telemetryRows": 91020,
+        "mixedBatches": 80,
+        "fixedExample": true
+      },
+      "commit": "41663593128a7a47b2ba7da81f8a054c5370afc9",
+      "run": "51345102913",
+      "languages": {
+        "Blood": {
+          "build": {
+            "version": "blood 0.0.19 (#5e13f0cd, store vintage #c0ae8ad1)",
+            "build": [
+              "blood",
+              "build",
+              "--release",
+              "--opt",
+              "3",
+              "-o",
+              "../../build/blood"
+            ],
+            "buildMs": [
+              2114.979,
+              5.938
+            ],
+            "launch": [
+              "build/blood"
+            ],
+            "bytes": 133592,
+            "source": "a276aa39eb194b8aaa777d2a1df6c456b430cbd472821bf80630ae2aa3c91124"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 9.33849,
+              "cpuMs": 9.285,
+              "peakKiB": 1952,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 138.43265,
+              "cpuMs": 138.372,
+              "peakKiB": 19488,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 9.3414,
+              "cpuMs": 9.28,
+              "peakKiB": 1952,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 141.32304,
+              "cpuMs": 141.246,
+              "peakKiB": 19488,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 9.32953,
+              "cpuMs": 9.267,
+              "peakKiB": 1952,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 143.11897,
+              "cpuMs": 143.042,
+              "peakKiB": 19488,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+            "image": "sha256:99d9e9416ea584cb8db94dabfcee934fdc99cbcbf80b79fb62ee18f5b970603b",
+            "imageBytes": 79239817,
+            "limits": [
+              {
+                "mib": 64,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "C++": {
+          "build": {
+            "version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+            "build": [
+              "g++",
+              "-std=c++20",
+              "-O3",
+              "-s",
+              "src/dispatch.cpp",
+              "-o",
+              "build/cpp"
+            ],
+            "buildMs": [
+              460.679,
+              351.232
+            ],
+            "launch": [
+              "build/cpp"
+            ],
+            "bytes": 18664,
+            "source": "17d23e8c55d8cd9ec9f2a38911caae782ecee57a4098867772af20e639333e56"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 11.77478,
+              "cpuMs": 11.715,
+              "peakKiB": 4100,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 258.65257,
+              "cpuMs": 258.588,
+              "peakKiB": 15716,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 11.74785,
+              "cpuMs": 11.685,
+              "peakKiB": 4136,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 264.93236,
+              "cpuMs": 264.807,
+              "peakKiB": 15720,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 11.77377,
+              "cpuMs": 11.708,
+              "peakKiB": 4232,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 265.65971,
+              "cpuMs": 265.589,
+              "peakKiB": 15720,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+            "image": "sha256:c8102ac9bbd50129f846b97c95be48f5216228e5a29be7d74beae83445512499",
+            "imageBytes": 79124889,
+            "limits": [
+              {
+                "mib": 64,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "Go": {
+          "build": {
+            "version": "go version go1.26.11 linux/amd64",
+            "build": [
+              "go",
+              "build",
+              "-trimpath",
+              "-ldflags=-s -w",
+              "-o",
+              "build/go",
+              "src/dispatch.go"
+            ],
+            "buildMs": [
+              3399.743,
+              27.962
+            ],
+            "launch": [
+              "build/go"
+            ],
+            "bytes": 1601698,
+            "source": "0ab674a248cf99d8113b8770316e22bafbe3499c228f9d8874ac44c911cb5a06"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 12.52007,
+              "cpuMs": 12.44,
+              "peakKiB": 3216,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 127.48006,
+              "cpuMs": 127.398,
+              "peakKiB": 21008,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 12.56645,
+              "cpuMs": 12.486,
+              "peakKiB": 3216,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 124.80519,
+              "cpuMs": 124.722,
+              "peakKiB": 21008,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 12.50829,
+              "cpuMs": 12.432,
+              "peakKiB": 3216,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 124.84002,
+              "cpuMs": 124.758,
+              "peakKiB": 21008,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+            "image": "sha256:3def14e9c03fb4006ed8bb9631502fe50a54e69f2e7d91a30c264c0dd1b17acf",
+            "imageBytes": 80707923,
+            "limits": [
+              {
+                "mib": 64,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "Java": {
+          "build": {
+            "version": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+            "build": [
+              "javac",
+              "-g:none",
+              "-d",
+              "build",
+              "src/Dispatch.java"
+            ],
+            "buildMs": [
+              4423.443,
+              381.406
+            ],
+            "launch": [
+              "java",
+              "-cp",
+              "build",
+              "Dispatch"
+            ],
+            "bytes": 3087,
+            "source": "23d4e2df856ca5dec8b80e78d8ca391f937a77b5c99bee29bc2cfab39e8e9570"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 66.94974,
+              "cpuMs": 66.309,
+              "peakKiB": 41348,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 1136.18133,
+              "cpuMs": 1125.751,
+              "peakKiB": 76324,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 76.44162,
+              "cpuMs": 72.601,
+              "peakKiB": 41564,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 1140.3652,
+              "cpuMs": 1130.866,
+              "peakKiB": 76104,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 66.36015,
+              "cpuMs": 65.886,
+              "peakKiB": 41316,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 1127.70894,
+              "cpuMs": 1118.96,
+              "peakKiB": 78436,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "eclipse-temurin@sha256:29a28010cbba870b62ada5c495c258393aef8476c9ba886059de4901024bbd6b",
+            "image": "sha256:c3ce57d796407cfe41ffcc060ed176f74fc4af1cd6718ae12a9f712cc989a5f4",
+            "imageBytes": 319817288,
+            "limits": [
+              {
+                "mib": 64,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "JavaScript": {
+          "build": {
+            "version": "v22.23.5",
+            "build": null,
+            "buildMs": [],
+            "launch": [
+              "node",
+              "src/dispatch.mjs"
+            ],
+            "bytes": 2723,
+            "source": "65cf6fa2ea8cdf75d1006ccb2efb799ac89db1aa73d29c16883abb34ca1d339d"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 47.10967,
+              "cpuMs": 47.018,
+              "peakKiB": 54308,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 352.74883,
+              "cpuMs": 352.029,
+              "peakKiB": 143228,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 45.94843,
+              "cpuMs": 45.796,
+              "peakKiB": 54308,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 353.70742,
+              "cpuMs": 353.542,
+              "peakKiB": 141692,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 47.27029,
+              "cpuMs": 47.17,
+              "peakKiB": 54308,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 353.71974,
+              "cpuMs": 353.58,
+              "peakKiB": 141832,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202",
+            "image": "sha256:b3b82a0f35ca563c38f60382372912ced1c7373efb0884dfdccdff609004a041",
+            "imageBytes": 230517119,
+            "limits": [
+              {
+                "mib": 64,
+                "exit": 137,
+                "oom": true,
+                "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "ok": false,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "Python": {
+          "build": {
+            "version": "Python 3.12.3",
+            "build": null,
+            "buildMs": [],
+            "launch": [
+              "python3",
+              "-I",
+              "src/dispatch.py"
+            ],
+            "bytes": 2353,
+            "source": "d0fb930129b9b3d1cbc8c40b3ecbdd417a9a5727f6dbfbac4ce51323ac86c350"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 194.83106,
+              "cpuMs": 194.743,
+              "peakKiB": 11016,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 1475.64437,
+              "cpuMs": 1475.442,
+              "peakKiB": 57860,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 192.40927,
+              "cpuMs": 192.336,
+              "peakKiB": 10876,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 1494.44407,
+              "cpuMs": 1494.193,
+              "peakKiB": 57860,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 193.73821,
+              "cpuMs": 193.67,
+              "peakKiB": 11020,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 1509.56955,
+              "cpuMs": 1509.384,
+              "peakKiB": 57840,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "python@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2",
+            "image": "sha256:8dc15a5720ac094f46a265104feea67ec7f6edb06fce60160e09d66fc09acbb8",
+            "imageBytes": 123652092,
+            "limits": [
+              {
+                "mib": 64,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "Rust": {
+          "build": {
+            "version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+            "build": [
+              "rustc",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "codegen-units=1",
+              "-C",
+              "strip=symbols",
+              "--edition=2021",
+              "src/dispatch.rs",
+              "-o",
+              "build/rust"
+            ],
+            "buildMs": [
+              640.058,
+              161.409
+            ],
+            "launch": [
+              "build/rust"
+            ],
+            "bytes": 357464,
+            "source": "e60de665145b1bfda7ecd5ee4e851b8abd156388256572c2fca971df1dad43a3"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 10.42716,
+              "cpuMs": 10.367,
+              "peakKiB": 2448,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 133.40177,
+              "cpuMs": 133.315,
+              "peakKiB": 14388,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 10.62449,
+              "cpuMs": 10.562,
+              "peakKiB": 2420,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 132.6501,
+              "cpuMs": 132.563,
+              "peakKiB": 14404,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 10.4435,
+              "cpuMs": 10.38,
+              "peakKiB": 2420,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 132.98208,
+              "cpuMs": 132.823,
+              "peakKiB": 14388,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+            "image": "sha256:4f13533f6b423977ac74d1986d45b4e0750acfd0340927e93b032f3c26182608",
+            "imageBytes": 79463689,
+            "limits": [
+              {
+                "mib": 64,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        }
+      }
+    },
+    "aarch64": {
+      "job": 158626022564,
+      "machine": {
+        "os": "Linux",
+        "kernel": "7.0.0-1020-azure",
+        "arch": "aarch64",
+        "model": "unknown",
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "utc": "2026-12-23T13:35:05+00:00"
+      },
+      "cases": {
+        "city": {
+          "seed": 1337,
+          "kind": "R",
+          "size": 384,
+          "units": 6,
+          "bytes": 134,
+          "input": "66cac8a111535962e5c5fd1623dd3d476233c2df5b0b233912426c54ca16c65e",
+          "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+          "answers": [
+            "2364",
+            "2437",
+            "2371",
+            "2163",
+            "2438",
+            "2242"
+          ]
+        },
+        "flood": {
+          "seed": 1337,
+          "kind": "T",
+          "size": 262144,
+          "units": 2500000,
+          "bytes": 82604126,
+          "input": "b7858bf32b0e20afa6b89ee85c7b9d54ea70d36e097467f3ffe40ba004e7dbcf",
+          "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+          "answers": null
+        }
+      },
+      "checks": {
+        "randomRoutes": 800,
+        "telemetryRows": 91020,
+        "mixedBatches": 80,
+        "fixedExample": true
+      },
+      "commit": "41663593128a7a47b2ba7da81f8a054c5370afc9",
+      "run": "51345102913",
+      "languages": {
+        "Blood": {
+          "build": {
+            "version": "blood 0.0.19 (#834b4810, store vintage #c0ae8ad1)",
+            "build": [
+              "blood",
+              "build",
+              "--release",
+              "--opt",
+              "3",
+              "-o",
+              "../../build/blood"
+            ],
+            "buildMs": [
+              7222.606,
+              6.731
+            ],
+            "launch": [
+              "build/blood"
+            ],
+            "bytes": 120448,
+            "source": "a276aa39eb194b8aaa777d2a1df6c456b430cbd472821bf80630ae2aa3c91124"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 9.30569,
+              "cpuMs": 9.222,
+              "peakKiB": 1488,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 252.64093,
+              "cpuMs": 252.497,
+              "peakKiB": 19028,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 9.37885,
+              "cpuMs": 9.258,
+              "peakKiB": 1500,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 253.42799,
+              "cpuMs": 253.29,
+              "peakKiB": 19036,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 9.25748,
+              "cpuMs": 9.16,
+              "peakKiB": 1500,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 254.30885,
+              "cpuMs": 254.198,
+              "peakKiB": 19036,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+            "image": "sha256:ba442beb600f88d905ae088cc096a1e169d8db6894128e1d2a35f93ba789debe",
+            "imageBytes": 101100978,
+            "limits": [
+              {
+                "mib": 64,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "C++": {
+          "build": {
+            "version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+            "build": [
+              "g++",
+              "-std=c++20",
+              "-O3",
+              "-s",
+              "src/dispatch.cpp",
+              "-o",
+              "build/cpp"
+            ],
+            "buildMs": [
+              730.76,
+              571.617
+            ],
+            "launch": [
+              "build/cpp"
+            ],
+            "bytes": 67592,
+            "source": "17d23e8c55d8cd9ec9f2a38911caae782ecee57a4098867772af20e639333e56"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 10.95245,
+              "cpuMs": 10.855,
+              "peakKiB": 3544,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 610.96064,
+              "cpuMs": 610.818,
+              "peakKiB": 15140,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 10.96431,
+              "cpuMs": 10.859,
+              "peakKiB": 3548,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 625.46333,
+              "cpuMs": 625.293,
+              "peakKiB": 15152,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 11.06928,
+              "cpuMs": 10.938,
+              "peakKiB": 3552,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 625.86713,
+              "cpuMs": 625.657,
+              "peakKiB": 15152,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+            "image": "sha256:78f01c81ac03712cab13af90b85ff7ddd559acb5f28374ba1410837ae7b66a92",
+            "imageBytes": 101048122,
+            "limits": [
+              {
+                "mib": 64,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "Go": {
+          "build": {
+            "version": "go version go1.26.12 linux/arm64",
+            "build": [
+              "go",
+              "build",
+              "-trimpath",
+              "-ldflags=-s -w",
+              "-o",
+              "build/go",
+              "src/dispatch.go"
+            ],
+            "buildMs": [
+              7353.73,
+              30.72
+            ],
+            "launch": [
+              "build/go"
+            ],
+            "bytes": 1573026,
+            "source": "0ab674a248cf99d8113b8770316e22bafbe3499c228f9d8874ac44c911cb5a06"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 14.64176,
+              "cpuMs": 14.322,
+              "peakKiB": 3048,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 245.59957,
+              "cpuMs": 245.441,
+              "peakKiB": 20840,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 14.34039,
+              "cpuMs": 14.231,
+              "peakKiB": 3144,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 244.8702,
+              "cpuMs": 244.701,
+              "peakKiB": 20840,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 14.52937,
+              "cpuMs": 14.303,
+              "peakKiB": 3048,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 250.41342,
+              "cpuMs": 250.243,
+              "peakKiB": 20840,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+            "image": "sha256:984bf73ea09bee0786cee637bb0a2abc3aca24f887d70e21bbe7285191b89cb5",
+            "imageBytes": 102553556,
+            "limits": [
+              {
+                "mib": 64,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "Java": {
+          "build": {
+            "version": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+            "build": [
+              "javac",
+              "-g:none",
+              "-d",
+              "build",
+              "src/Dispatch.java"
+            ],
+            "buildMs": [
+              493.298,
+              486.461
+            ],
+            "launch": [
+              "java",
+              "-cp",
+              "build",
+              "Dispatch"
+            ],
+            "bytes": 3087,
+            "source": "23d4e2df856ca5dec8b80e78d8ca391f937a77b5c99bee29bc2cfab39e8e9570"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 71.74713,
+              "cpuMs": 71.312,
+              "peakKiB": 40344,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 1841.47061,
+              "cpuMs": 1830.69,
+              "peakKiB": 76276,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 618.88833,
+              "cpuMs": 69.012,
+              "peakKiB": 40288,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 1835.72153,
+              "cpuMs": 1824.908,
+              "peakKiB": 76952,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 64.32733,
+              "cpuMs": 63.714,
+              "peakKiB": 40352,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 1834.80424,
+              "cpuMs": 1824.08,
+              "peakKiB": 76172,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "eclipse-temurin@sha256:29a28010cbba870b62ada5c495c258393aef8476c9ba886059de4901024bbd6b",
+            "image": "sha256:21d92aa088d57fad374e84519cf1cf0bba267a2d65091dcf8d85ae41803de673",
+            "imageBytes": 341322241,
+            "limits": [
+              {
+                "mib": 64,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "JavaScript": {
+          "build": {
+            "version": "v22.24.0",
+            "build": null,
+            "buildMs": [],
+            "launch": [
+              "node",
+              "src/dispatch.mjs"
+            ],
+            "bytes": 2723,
+            "source": "65cf6fa2ea8cdf75d1006ccb2efb799ac89db1aa73d29c16883abb34ca1d339d"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 53.57556,
+              "cpuMs": 53.432,
+              "peakKiB": 54208,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 608.48173,
+              "cpuMs": 608.204,
+              "peakKiB": 143176,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 51.57605,
+              "cpuMs": 51.437,
+              "peakKiB": 53696,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 613.24525,
+              "cpuMs": 612.997,
+              "peakKiB": 143432,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 50.61045,
+              "cpuMs": 50.43,
+              "peakKiB": 53676,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 600.97031,
+              "cpuMs": 600.702,
+              "peakKiB": 144072,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202",
+            "image": "sha256:03277fe8877d25871b40fa51a801f2d94dc058e79ab105d55988cd1f4935c5e2",
+            "imageBytes": 249393493,
+            "limits": [
+              {
+                "mib": 64,
+                "exit": 137,
+                "oom": true,
+                "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "ok": false,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "Python": {
+          "build": {
+            "version": "Python 3.12.3",
+            "build": null,
+            "buildMs": [],
+            "launch": [
+              "python3",
+              "-I",
+              "src/dispatch.py"
+            ],
+            "bytes": 2353,
+            "source": "d0fb930129b9b3d1cbc8c40b3ecbdd417a9a5727f6dbfbac4ce51323ac86c350"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 347.8958,
+              "cpuMs": 347.67,
+              "peakKiB": 10092,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 3096.16375,
+              "cpuMs": 3095.7,
+              "peakKiB": 56936,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 346.58991,
+              "cpuMs": 346.436,
+              "peakKiB": 10092,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 3056.43736,
+              "cpuMs": 3055.007,
+              "peakKiB": 56940,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 348.36748,
+              "cpuMs": 348.234,
+              "peakKiB": 10080,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 3075.4685,
+              "cpuMs": 3074.979,
+              "peakKiB": 56924,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "python@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2",
+            "image": "sha256:4c41eb24872c8fdb513f7b326a2c89b795b170e6e2205b12eb3c802b62841b42",
+            "imageBytes": 149378248,
+            "limits": [
+              {
+                "mib": 64,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "Rust": {
+          "build": {
+            "version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+            "build": [
+              "rustc",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "codegen-units=1",
+              "-C",
+              "strip=symbols",
+              "--edition=2021",
+              "src/dispatch.rs",
+              "-o",
+              "build/rust"
+            ],
+            "buildMs": [
+              7612.009,
+              300.812
+            ],
+            "launch": [
+              "build/rust"
+            ],
+            "bytes": 398232,
+            "source": "e60de665145b1bfda7ecd5ee4e851b8abd156388256572c2fca971df1dad43a3"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 10.08075,
+              "cpuMs": 9.976,
+              "peakKiB": 2016,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 258.89154,
+              "cpuMs": 258.711,
+              "peakKiB": 14048,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 10.14934,
+              "cpuMs": 10.047,
+              "peakKiB": 2008,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 259.70636,
+              "cpuMs": 259.546,
+              "peakKiB": 14048,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 10.14908,
+              "cpuMs": 10.04,
+              "peakKiB": 2000,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 262.34893,
+              "cpuMs": 262.062,
+              "peakKiB": 14048,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+            "image": "sha256:0fd4393de8c7b62da6be6b2cd852bb9774d788bfb1689f90d7f42a1c2e467796",
+            "imageBytes": 101378762,
+            "limits": [
+              {
+                "mib": 64,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

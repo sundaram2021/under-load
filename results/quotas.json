@@ -1,0 +1,2429 @@
+{
+  "schema": 1,
+  "runners": {
+    "x86_64": {
+      "job": 158628757279,
+      "machine": {
+        "os": "Linux",
+        "kernel": "7.0.0-1020-azure",
+        "arch": "x86_64",
+        "model": "AMD EPYC 9V74 80-Core Processor",
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "utc": "2026-12-23T13:40:45+00:00"
+      },
+      "case": {
+        "seed": 1337,
+        "kind": "T",
+        "size": 262144,
+        "units": 2500000,
+        "bytes": 82604126,
+        "input": "b7858bf32b0e20afa6b89ee85c7b9d54ea70d36e097467f3ffe40ba004e7dbcf",
+        "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+        "answers": null
+      },
+      "commit": "5cdf3e824cc81f0aee05e6c5940b41a3961f53a0",
+      "run": "51345907225",
+      "energyCounterAvailable": false,
+      "languages": {
+        "Blood": {
+          "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+          "image": "sha256:488eb80c62a112963144bd7d362a75c3df0c1877395ef060886b4d2296ea5e17",
+          "imageBytes": 79239817,
+          "entry": [
+            "/app/blood"
+          ],
+          "binary": "af5e916c5c06324d990d598d47e4f1667e71de922eafb0ea4905a29ba81d3b81",
+          "limits": [
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 1,
+              "wallMs": 796.629,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 804.212,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 1,
+              "wallMs": 1226.988,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 847.278,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 2,
+              "wallMs": 1297.367,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 2,
+              "wallMs": 828.481,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 803.906,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 776.002,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 3,
+              "wallMs": 1281.111,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 822.999,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 885.819,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 3,
+              "wallMs": 837.928,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 32,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 1021.091,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            }
+          ]
+        },
+        "C++": {
+          "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+          "image": "sha256:ce057cf95985f9a9e74dd429f4bfd6a86b81d50ca97110416793aae92b9f9bb6",
+          "imageBytes": 79124889,
+          "entry": [
+            "/app/cpp"
+          ],
+          "binary": "54dc77282fa3001c1936f41f31e8aac7bcd6df02ef244a8576dbc468f1e7ae08",
+          "limits": [
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 1,
+              "wallMs": 1024.104,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 1324.89,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 1,
+              "wallMs": 1666.441,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 1202.283,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 2,
+              "wallMs": 1705.509,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 2,
+              "wallMs": 1080.439,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 1100.426,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 1117.837,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 3,
+              "wallMs": 1776.647,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 1116.378,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 1108.831,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 3,
+              "wallMs": 1117.263,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 32,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 1097.808,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            }
+          ]
+        },
+        "Go": {
+          "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+          "image": "sha256:a501518bd16f33e26b16f05b5760d7d8b77cd0e255c2d8370ead15bf57a3f383",
+          "imageBytes": 80707923,
+          "entry": [
+            "/app/go"
+          ],
+          "binary": "f815c6cbacff28d4740d7e13bc5b92bc00f17bca4959bbccdc9aa045af17cf97",
+          "limits": [
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 1,
+              "wallMs": 804.587,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 829.121,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 1,
+              "wallMs": 1159.64,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 871.932,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 2,
+              "wallMs": 1416.65,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 2,
+              "wallMs": 813.243,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 1013.515,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 1030.972,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 3,
+              "wallMs": 1273.217,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 844.395,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 825.119,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 3,
+              "wallMs": 964.028,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 32,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 1014.522,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            }
+          ]
+        },
+        "Java": {
+          "base": "eclipse-temurin@sha256:29a28010cbba870b62ada5c495c258393aef8476c9ba886059de4901024bbd6b",
+          "image": "sha256:5407dd6b0dfa66605f147d041006074276f489101e07dd6ae4b1ba014b4ea3fe",
+          "imageBytes": 319817288,
+          "entry": [
+            "java",
+            "-cp",
+            "/app",
+            "Dispatch"
+          ],
+          "binary": "490708b3899149fe79ef928484021a097a6d7842153604e04648094592487a38",
+          "limits": [
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 1,
+              "wallMs": 1437.85,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 1405.458,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 1,
+              "wallMs": 2448.689,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 1338.396,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 2,
+              "wallMs": 2397.3,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 2,
+              "wallMs": 1310.139,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 1406.358,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 1389.133,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 3,
+              "wallMs": 2412.495,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 1367.876,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 1374.545,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 3,
+              "wallMs": 1335.326,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 32,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 97.251,
+              "exit": 1,
+              "oom": false,
+              "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ok": false,
+              "diagnostic": "Exception in thread \"main\" java.lang.OutOfMemoryError: Java heap space\n\tat Dispatch.replay(Unknown Source)\n\tat Dispatch.main(Unknown Source)\n"
+            }
+          ]
+        },
+        "JavaScript": {
+          "base": "node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202",
+          "image": "sha256:bbe7be42d016d4c220908b36d6e5b92cbe2969993c736e0456d421e15077d9a2",
+          "imageBytes": 230517119,
+          "entry": [
+            "node",
+            "/app/dispatch.mjs"
+          ],
+          "binary": "65cf6fa2ea8cdf75d1006ccb2efb799ac89db1aa73d29c16883abb34ca1d339d",
+          "limits": [
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 1,
+              "wallMs": 1181.786,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 897.481,
+              "exit": 137,
+              "oom": true,
+              "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ok": false,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 1,
+              "wallMs": 2079.501,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 1226.712,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 2,
+              "wallMs": 2137.732,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 2,
+              "wallMs": 1210.717,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 898.956,
+              "exit": 137,
+              "oom": true,
+              "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ok": false,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 1254.085,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 3,
+              "wallMs": 2165.68,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 901.086,
+              "exit": 137,
+              "oom": true,
+              "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ok": false,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 1302.687,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 3,
+              "wallMs": 1217.978,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 32,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 676.223,
+              "exit": 137,
+              "oom": true,
+              "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ok": false,
+              "diagnostic": ""
+            }
+          ]
+        },
+        "Python": {
+          "base": "python@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2",
+          "image": "sha256:c7c2aa0809e1e32588bdbd4e30ea66903ecf974954caa521c7471c1f88e06d4d",
+          "imageBytes": 123652092,
+          "entry": [
+            "python3",
+            "-I",
+            "/app/dispatch.py"
+          ],
+          "binary": "d0fb930129b9b3d1cbc8c40b3ecbdd417a9a5727f6dbfbac4ce51323ac86c350",
+          "limits": [
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 1,
+              "wallMs": 3766.872,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 3816.974,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 1,
+              "wallMs": 7331.101,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 3901.667,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 2,
+              "wallMs": 7510.762,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 2,
+              "wallMs": 3768.088,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 3728.738,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 3776.505,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 3,
+              "wallMs": 7315.849,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 3921.636,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 3867.014,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 3,
+              "wallMs": 3814.758,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 32,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 141.235,
+              "exit": 137,
+              "oom": true,
+              "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ok": false,
+              "diagnostic": ""
+            }
+          ]
+        },
+        "Rust": {
+          "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+          "image": "sha256:4a19ef4bff37acb31c31d4991bfd8b1dc46665f4c5342e9bdc75cd24867c572e",
+          "imageBytes": 79463689,
+          "entry": [
+            "/app/rust"
+          ],
+          "binary": "bb9c6aaecd7acc01c3a40821791c89f2c71def2da87b25ba42cd4fa012fe0491",
+          "limits": [
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 1,
+              "wallMs": 939.972,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 932.888,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 1,
+              "wallMs": 1379.527,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 919.602,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 2,
+              "wallMs": 1382.633,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 2,
+              "wallMs": 886.967,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 907.135,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 884.802,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 3,
+              "wallMs": 1362.392,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 921.481,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 941.733,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 3,
+              "wallMs": 903.997,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 32,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 1028.08,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            }
+          ]
+        }
+      },
+      "variants": {
+        "Java": {
+          "base": "eclipse-temurin@sha256:29a28010cbba870b62ada5c495c258393aef8476c9ba886059de4901024bbd6b",
+          "image": "sha256:52a068d818d0ab34489bd600bb35434b1afcc610f1062542b0f4096f0e315710",
+          "imageBytes": 319817288,
+          "entry": [
+            "java",
+            "-Xms16m",
+            "-Xmx32m",
+            "-XX:+UseSerialGC",
+            "-cp",
+            "/app",
+            "Dispatch"
+          ],
+          "binary": "490708b3899149fe79ef928484021a097a6d7842153604e04648094592487a38",
+          "limits": [
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 1547.512,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 1392.414,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 1424.842,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            }
+          ]
+        },
+        "JavaScript": {
+          "base": "node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202",
+          "image": "sha256:46db310d4b5d6b627dd0f6a26c1c7bab98cd92c7c77cb3a063c6a373c64c99f5",
+          "imageBytes": 230517768,
+          "entry": [
+            "node",
+            "/app/bounded.mjs"
+          ],
+          "binary": "348e600eaf53058e49d9ad502be0773552f6d56fcf39bbcffdd1fadccee6be82",
+          "limits": [
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 995.913,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 1029.356,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 1020.09,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            }
+          ]
+        }
+      }
+    },
+    "aarch64": {
+      "job": 158628757077,
+      "machine": {
+        "os": "Linux",
+        "kernel": "7.0.0-1020-azure",
+        "arch": "aarch64",
+        "model": "unknown",
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "utc": "2026-12-23T13:39:59+00:00"
+      },
+      "case": {
+        "seed": 1337,
+        "kind": "T",
+        "size": 262144,
+        "units": 2500000,
+        "bytes": 82604126,
+        "input": "b7858bf32b0e20afa6b89ee85c7b9d54ea70d36e097467f3ffe40ba004e7dbcf",
+        "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+        "answers": null
+      },
+      "commit": "5cdf3e824cc81f0aee05e6c5940b41a3961f53a0",
+      "run": "51345907225",
+      "energyCounterAvailable": false,
+      "languages": {
+        "Blood": {
+          "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+          "image": "sha256:c2ebb25e3ef1a8cb93fc7ed703cbc9b39257e573b387480672234dcd572f1a6e",
+          "imageBytes": 101100978,
+          "entry": [
+            "/app/blood"
+          ],
+          "binary": "3aa82e5b772bd234675a7b236a118270e4cec256b5e9eaa78ff1221305c6ced3",
+          "limits": [
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 1,
+              "wallMs": 486.92,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 473.319,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 1,
+              "wallMs": 701.423,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 480.258,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 2,
+              "wallMs": 691.899,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 2,
+              "wallMs": 493.897,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 462.692,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 468.944,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 3,
+              "wallMs": 704.907,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 476.082,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 489.334,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 3,
+              "wallMs": 511.631,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 32,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 485.042,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            }
+          ]
+        },
+        "C++": {
+          "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+          "image": "sha256:e8e6649c47a07bb53a7086abe9ad8ff2c3ecb48dc3f7ea6ee1ba2ad92a2dd772",
+          "imageBytes": 101048122,
+          "entry": [
+            "/app/cpp"
+          ],
+          "binary": "3b5b2f287a1d689d3939757543a2c9de66ca26b4c7fda63cbb485a80f1a39510",
+          "limits": [
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 1,
+              "wallMs": 677.331,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 648.235,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 1,
+              "wallMs": 1075.736,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 647.713,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 2,
+              "wallMs": 1105.086,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 2,
+              "wallMs": 677.806,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 676.688,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 694.507,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 3,
+              "wallMs": 1102.816,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 689.417,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 683.48,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 3,
+              "wallMs": 687.031,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 32,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 686.583,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            }
+          ]
+        },
+        "Go": {
+          "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+          "image": "sha256:868416bd26111fa46bb752844989e74a76a1ed8cf2dc654e9a168611e6cf036f",
+          "imageBytes": 102553556,
+          "entry": [
+            "/app/go"
+          ],
+          "binary": "fcc847f9dfe277594a379df31092d7bb10af01442ae60c1167e61a912d7e222a",
+          "limits": [
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 1,
+              "wallMs": 453.453,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 483.34,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 1,
+              "wallMs": 680.076,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 448.678,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 2,
+              "wallMs": 658.971,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 2,
+              "wallMs": 502.363,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 505.966,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 429.185,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 3,
+              "wallMs": 678.394,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 442.826,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 442.805,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 3,
+              "wallMs": 469.177,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 32,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 446.042,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            }
+          ]
+        },
+        "Java": {
+          "base": "eclipse-temurin@sha256:29a28010cbba870b62ada5c495c258393aef8476c9ba886059de4901024bbd6b",
+          "image": "sha256:ba820a6627bb5bb26d062a428a4b339cc2cf9e036bef5903c6d8d521f739c65c",
+          "imageBytes": 341322241,
+          "entry": [
+            "java",
+            "-cp",
+            "/app",
+            "Dispatch"
+          ],
+          "binary": "490708b3899149fe79ef928484021a097a6d7842153604e04648094592487a38",
+          "limits": [
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 1,
+              "wallMs": 1811.642,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 1831.238,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 1,
+              "wallMs": 3535.488,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 1850.542,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 2,
+              "wallMs": 3486.85,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 2,
+              "wallMs": 1812.861,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 1829.238,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 1822.101,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 3,
+              "wallMs": 3561.438,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 1833.42,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 1873.519,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 3,
+              "wallMs": 1807.291,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 32,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 64.327,
+              "exit": 137,
+              "oom": false,
+              "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ok": false,
+              "diagnostic": ""
+            }
+          ]
+        },
+        "JavaScript": {
+          "base": "node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202",
+          "image": "sha256:b93d7eb0adfc159ecb7f361186f57a71fd47a70776522f55f6dc86b1e91420cc",
+          "imageBytes": 249393493,
+          "entry": [
+            "node",
+            "/app/dispatch.mjs"
+          ],
+          "binary": "65cf6fa2ea8cdf75d1006ccb2efb799ac89db1aa73d29c16883abb34ca1d339d",
+          "limits": [
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 1,
+              "wallMs": 936.142,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 761.047,
+              "exit": 137,
+              "oom": true,
+              "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ok": false,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 1,
+              "wallMs": 1687.516,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 987.737,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 2,
+              "wallMs": 1684.447,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 2,
+              "wallMs": 904.651,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 738.61,
+              "exit": 137,
+              "oom": true,
+              "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ok": false,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 981.331,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 3,
+              "wallMs": 1686.852,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 743.082,
+              "exit": 137,
+              "oom": true,
+              "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ok": false,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 979.104,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 3,
+              "wallMs": 922.301,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 32,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 544.792,
+              "exit": 137,
+              "oom": true,
+              "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ok": false,
+              "diagnostic": ""
+            }
+          ]
+        },
+        "Python": {
+          "base": "python@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2",
+          "image": "sha256:2c29e14be5c88aa4d70453ef8380becb0513d72f39f0d19214eb15cdcc7bc07d",
+          "imageBytes": 149378248,
+          "entry": [
+            "python3",
+            "-I",
+            "/app/dispatch.py"
+          ],
+          "binary": "d0fb930129b9b3d1cbc8c40b3ecbdd417a9a5727f6dbfbac4ce51323ac86c350",
+          "limits": [
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 1,
+              "wallMs": 2630.181,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 2654.229,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 1,
+              "wallMs": 4908.545,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 2569.277,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 2,
+              "wallMs": 5173.036,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 2,
+              "wallMs": 2416.943,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 2502.342,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 2456.689,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 3,
+              "wallMs": 4976.732,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 2549.457,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 2569.347,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 3,
+              "wallMs": 2553.165,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 32,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 98.478,
+              "exit": 137,
+              "oom": true,
+              "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ok": false,
+              "diagnostic": ""
+            }
+          ]
+        },
+        "Rust": {
+          "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+          "image": "sha256:080f5cf76898628b6306ef34941895905f0c49c5ce143393d9ae1f9911a55aa7",
+          "imageBytes": 101378762,
+          "entry": [
+            "/app/rust"
+          ],
+          "binary": "500639d59a78ed2c34b40fc342132fb2ce651ee8978ead5dd7ebab8528206540",
+          "limits": [
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 1,
+              "wallMs": 493.962,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 542.548,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 1,
+              "wallMs": 824.252,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 526.998,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 2,
+              "wallMs": 781.361,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 2,
+              "wallMs": 503.84,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 484.255,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 497.862,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 0.5,
+              "trial": 3,
+              "wallMs": 736.007,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 489.616,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 474.826,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 512,
+              "cpus": 2,
+              "trial": 3,
+              "wallMs": 485.807,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 32,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 493.653,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            }
+          ]
+        }
+      },
+      "variants": {
+        "Java": {
+          "base": "eclipse-temurin@sha256:29a28010cbba870b62ada5c495c258393aef8476c9ba886059de4901024bbd6b",
+          "image": "sha256:f2cece9f8ee9ab0f3b1c1204f616c930e0e165de54ca96f0457613278ff08af4",
+          "imageBytes": 341322241,
+          "entry": [
+            "java",
+            "-Xms16m",
+            "-Xmx32m",
+            "-XX:+UseSerialGC",
+            "-cp",
+            "/app",
+            "Dispatch"
+          ],
+          "binary": "490708b3899149fe79ef928484021a097a6d7842153604e04648094592487a38",
+          "limits": [
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 1858.322,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 1819.542,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 1835.82,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            }
+          ]
+        },
+        "JavaScript": {
+          "base": "node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202",
+          "image": "sha256:91c162fd721c2c6542516a39d5345df37fbc5451f68edf22f088f22a9e70771a",
+          "imageBytes": 249394142,
+          "entry": [
+            "node",
+            "/app/bounded.mjs"
+          ],
+          "binary": "348e600eaf53058e49d9ad502be0773552f6d56fcf39bbcffdd1fadccee6be82",
+          "limits": [
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 1,
+              "wallMs": 734.089,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 2,
+              "wallMs": 734.019,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            },
+            {
+              "mib": 64,
+              "cpus": 1,
+              "trial": 3,
+              "wallMs": 730.665,
+              "exit": 0,
+              "oom": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "ok": true,
+              "diagnostic": ""
+            }
+          ]
+        }
+      }
+    }
+  }
+}

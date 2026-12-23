@@ -1,0 +1,118 @@
+{
+  "machine": {
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "arch": "x86_64",
+    "model": "AMD EPYC 9V74 80-Core Processor",
+    "cpus": [
+      6
+    ],
+    "utc": "2026-12-23T13:14:46+00:00"
+  },
+  "cases": {
+    "gigalog": {
+      "seed": 1337,
+      "kind": "T",
+      "size": 262144,
+      "units": 40000000,
+      "bytes": 1321680851,
+      "input": "372387e5fd74e99cd1fe840ab1de2b88b1163dbcd2cb55e8799c9e995235d670",
+      "output": "d7510aaa932118dc10ccc66dd202de97553e00e8c82d6917697d4a3af5e6984a",
+      "answers": null
+    }
+  },
+  "samples": [
+    {
+      "case": "gigalog",
+      "language": "Python",
+      "round": 1,
+      "capMiB": 0,
+      "wallMs": 262092.67801,
+      "cpuMs": 257023.086,
+      "peakKiB": 53504,
+      "exit": 0,
+      "overLimit": false,
+      "output": "d7510aaa932118dc10ccc66dd202de97553e00e8c82d6917697d4a3af5e6984a",
+      "status": "ok"
+    },
+    {
+      "case": "gigalog",
+      "language": "Go",
+      "round": 1,
+      "capMiB": 0,
+      "wallMs": 22786.10781,
+      "cpuMs": 21751.286,
+      "peakKiB": 20488,
+      "exit": 0,
+      "overLimit": false,
+      "output": "d7510aaa932118dc10ccc66dd202de97553e00e8c82d6917697d4a3af5e6984a",
+      "status": "ok"
+    },
+    {
+      "case": "gigalog",
+      "language": "Rust",
+      "round": 1,
+      "capMiB": 0,
+      "wallMs": 23318.44674,
+      "cpuMs": 23139.391,
+      "peakKiB": 13388,
+      "exit": 0,
+      "overLimit": false,
+      "output": "d7510aaa932118dc10ccc66dd202de97553e00e8c82d6917697d4a3af5e6984a",
+      "status": "ok"
+    },
+    {
+      "case": "gigalog",
+      "language": "Java",
+      "round": 1,
+      "capMiB": 0,
+      "wallMs": 47795.59057,
+      "cpuMs": 46482.862,
+      "peakKiB": 78324,
+      "exit": 0,
+      "overLimit": false,
+      "output": "d7510aaa932118dc10ccc66dd202de97553e00e8c82d6917697d4a3af5e6984a",
+      "status": "ok"
+    },
+    {
+      "case": "gigalog",
+      "language": "Blood",
+      "round": 1,
+      "capMiB": 0,
+      "wallMs": 22258.51916,
+      "cpuMs": 21930.964,
+      "peakKiB": 19624,
+      "exit": 0,
+      "overLimit": false,
+      "output": "d7510aaa932118dc10ccc66dd202de97553e00e8c82d6917697d4a3af5e6984a",
+      "status": "ok"
+    },
+    {
+      "case": "gigalog",
+      "language": "JavaScript",
+      "round": 1,
+      "capMiB": 0,
+      "wallMs": 31679.87381,
+      "cpuMs": 31211.337,
+      "peakKiB": 166532,
+      "exit": 0,
+      "overLimit": false,
+      "output": "d7510aaa932118dc10ccc66dd202de97553e00e8c82d6917697d4a3af5e6984a",
+      "status": "ok"
+    },
+    {
+      "case": "gigalog",
+      "language": "C++",
+      "round": 1,
+      "capMiB": 0,
+      "wallMs": 31306.51694,
+      "cpuMs": 30653.967,
+      "peakKiB": 13824,
+      "exit": 0,
+      "overLimit": false,
+      "output": "d7510aaa932118dc10ccc66dd202de97553e00e8c82d6917697d4a3af5e6984a",
+      "status": "ok"
+    }
+  ],
+  "complete": true
+}

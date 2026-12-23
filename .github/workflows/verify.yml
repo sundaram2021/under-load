@@ -1,0 +1,32 @@
+name: Verify evidence and standalone viewer
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Check raw evidence, report tables and snapshots
+        run: python3 -m unittest discover -s tests -v
+      - name: Build with only the viewer directory
+        run: |
+          cp -R viewer "$RUNNER_TEMP/standalone"
+          cd "$RUNNER_TEMP/standalone"
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Check all panels on desktop and mobile
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install playwright==1.62.0
+          VIEWER_DIST="$RUNNER_TEMP/standalone/dist" .venv/bin/python tests/viewer.py

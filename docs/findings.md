@@ -1,5 +1,7 @@
 # Dispatch under load
 
+**[Read the extended experiments](extended.md)** for the 16.8-million-cell map, Docker limits, ARM64, TCP, 25× bursts and longer stability check. The tables below preserve the original local runs.
+
 **23 December 2026 · Shared Linux x86-64 machine · Seven implementations**
 
 The clearest result was about memory. The same JavaScript worker, reading the same 2.5 million events, went from failing all three 128 MiB tests to passing all three 64 MiB tests after changing how it wrote its output. All seven implementations also recovered after the harness closed their database connections.
@@ -114,12 +116,12 @@ The edit and test measurements capture machine waiting time only. They do not me
 | Aspect | Evidence and boundary |
 |---|---|
 | CPU, memory, startup, file I/O, strings and data processing | Process timing, RSS, path filtering and full output checks. The file cache was uncontrolled. |
-| Concurrency, parallelism and scaling | One, two and four processes on logical CPUs. No claim about native thread schedulers. |
+| Concurrency, parallelism and scaling | Pools up to eight logical CPUs, including 16 processes sharing eight. No claim about native thread schedulers. |
 | Networking, API and database | Loopback HTTP, JSON and actual PostgreSQL joins and transactions. The shared gateway is part of the result. |
-| Reliability and resource pressure | Two memory thresholds, traffic spikes, connection loss, database delay and forced process restart. |
-| Long-running stability | Short 20-second samples only. The runner accepts a 24-hour duration. |
-| Compilation, deployment and development | Repeat builds, rule edits, boundary tests and artifact sizes. Full container footprints and developer studies remain unmeasured. |
+| Reliability and resource pressure | Sampled process thresholds from 32 MiB through 1 GiB, Docker limits, traffic spikes, connection loss, database delay and forced process restart. |
+| Long-running stability | 20-second baseline and a 20-minute mixed checkpoint. The 24-hour target remains unverified. |
+| Compilation, deployment and development | Repeat builds, rule edits, boundary tests, executable and container sizes. No human productivity study. |
 | Energy and cloud cost | No energy counters or itemized cloud charges were available. CPU seconds are recorded separately. No energy or price was inferred. |
-| Hardware | One shared x86-64 VM. Concurrent work and large timing variation make the results unsuitable for declaring a universal winner. ARM64 remains untested. |
+| Hardware | The baseline used one shared x86-64 VM. The extension also used native x86-64 and ARM64 Linux runners. Physical host isolation remains unverified. |
 
 [Read the complete protocol](method.md) · [Inspect raw evidence](../results/) · [Open the viewer locally](../README.md#inspect-the-results)

@@ -1,0 +1,903 @@
+{
+  "schema": 1,
+  "machine": {
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "arch": "x86_64",
+    "model": "AMD EPYC 9V74 80-Core Processor",
+    "cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "utc": "2026-12-23T13:31:41+00:00"
+  },
+  "side": 112,
+  "seed": 1147,
+  "jobs": 160,
+  "seconds": 5,
+  "languages": {
+    "Blood": {
+      "scale": [
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 258.859,
+          "round": 1
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 164.303,
+          "round": 1
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 115.118,
+          "round": 1
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 109.656,
+          "round": 1
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 145.108,
+          "round": 2
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 183.97,
+          "round": 2
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 162.684,
+          "round": 2
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 145.756,
+          "round": 2
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 288.156,
+          "round": 3
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 151.906,
+          "round": 3
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 138.27,
+          "round": 3
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 685.679,
+          "round": 3
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 185.391,
+          "round": 4
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 372.5,
+          "round": 4
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 133.701,
+          "round": 4
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 121.178,
+          "round": 4
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 114.001,
+          "round": 5
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 97.046,
+          "round": 5
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 132.501,
+          "round": 5
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 178.008,
+          "round": 5
+        }
+      ],
+      "restartMs": 16.331
+    },
+    "C++": {
+      "scale": [
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 129.141,
+          "round": 1
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 135.889,
+          "round": 1
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 90.832,
+          "round": 1
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 117.921,
+          "round": 1
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 158.788,
+          "round": 2
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 802.628,
+          "round": 2
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 297.341,
+          "round": 2
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 145.325,
+          "round": 2
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 124.42,
+          "round": 3
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 94.605,
+          "round": 3
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 93.517,
+          "round": 3
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 276.536,
+          "round": 3
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 180.156,
+          "round": 4
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 373.133,
+          "round": 4
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 464.954,
+          "round": 4
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 302.583,
+          "round": 4
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 268.03,
+          "round": 5
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 73.496,
+          "round": 5
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 82.384,
+          "round": 5
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 61.275,
+          "round": 5
+        }
+      ],
+      "restartMs": 13.487
+    },
+    "Go": {
+      "scale": [
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 263.531,
+          "round": 1
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 315.413,
+          "round": 1
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 222.714,
+          "round": 1
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 219.023,
+          "round": 1
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 404.345,
+          "round": 2
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 131.449,
+          "round": 2
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 139.326,
+          "round": 2
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 133.376,
+          "round": 2
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 298.254,
+          "round": 3
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 134.492,
+          "round": 3
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 234.13,
+          "round": 3
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 267.615,
+          "round": 3
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 189.545,
+          "round": 4
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 133.584,
+          "round": 4
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 114.266,
+          "round": 4
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 120.891,
+          "round": 4
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 203.059,
+          "round": 5
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 160.874,
+          "round": 5
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 203.327,
+          "round": 5
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 98.284,
+          "round": 5
+        }
+      ],
+      "restartMs": 14.455
+    },
+    "Java": {
+      "scale": [
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 536.464,
+          "round": 1
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 238.559,
+          "round": 1
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 837.926,
+          "round": 1
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 289.117,
+          "round": 1
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 149.442,
+          "round": 2
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 174.3,
+          "round": 2
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 292.577,
+          "round": 2
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 303.725,
+          "round": 2
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 183.341,
+          "round": 3
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 275.479,
+          "round": 3
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 189.282,
+          "round": 3
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 218.737,
+          "round": 3
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 179.963,
+          "round": 4
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 230.207,
+          "round": 4
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 323.379,
+          "round": 4
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 139.248,
+          "round": 4
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 184.208,
+          "round": 5
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 170.351,
+          "round": 5
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 198.525,
+          "round": 5
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 145.69,
+          "round": 5
+        }
+      ],
+      "restartMs": 117.127
+    },
+    "JavaScript": {
+      "scale": [
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 414.221,
+          "round": 1
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 510.147,
+          "round": 1
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 328.63,
+          "round": 1
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 335.198,
+          "round": 1
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 369.356,
+          "round": 2
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 280.471,
+          "round": 2
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 718.663,
+          "round": 2
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 241.445,
+          "round": 2
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 232.019,
+          "round": 3
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 585.494,
+          "round": 3
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 293.792,
+          "round": 3
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 417.125,
+          "round": 3
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 918.099,
+          "round": 4
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 408.878,
+          "round": 4
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 545.803,
+          "round": 4
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 634.916,
+          "round": 4
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 436.331,
+          "round": 5
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 237.393,
+          "round": 5
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 330.888,
+          "round": 5
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 151.021,
+          "round": 5
+        }
+      ],
+      "restartMs": 163.753
+    },
+    "Python": {
+      "scale": [
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 2622.72,
+          "round": 1
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 2503.788,
+          "round": 1
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 2448.959,
+          "round": 1
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 3544.463,
+          "round": 1
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 2964.143,
+          "round": 2
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 2883.222,
+          "round": 2
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 2216.306,
+          "round": 2
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 3465.608,
+          "round": 2
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 3109.39,
+          "round": 3
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 2396.971,
+          "round": 3
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 2154.023,
+          "round": 3
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 3857.422,
+          "round": 3
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 2015.703,
+          "round": 4
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 2093.366,
+          "round": 4
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 2866.942,
+          "round": 4
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 3323.956,
+          "round": 4
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 4350.409,
+          "round": 5
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 3611.599,
+          "round": 5
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 3081.545,
+          "round": 5
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 3885.58,
+          "round": 5
+        }
+      ],
+      "restartMs": 188.046
+    },
+    "Rust": {
+      "scale": [
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 259.688,
+          "round": 1
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 286.849,
+          "round": 1
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 228.039,
+          "round": 1
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 328.553,
+          "round": 1
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 137.28,
+          "round": 2
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 200.439,
+          "round": 2
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 320.774,
+          "round": 2
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 174.019,
+          "round": 2
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 214.591,
+          "round": 3
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 224.608,
+          "round": 3
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 144.811,
+          "round": 3
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 108.149,
+          "round": 3
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 157.374,
+          "round": 4
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 987.233,
+          "round": 4
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 412.505,
+          "round": 4
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 203.707,
+          "round": 4
+        },
+        {
+          "workers": 1,
+          "jobs": 160,
+          "wallMs": 232.378,
+          "round": 5
+        },
+        {
+          "workers": 8,
+          "jobs": 160,
+          "wallMs": 272.751,
+          "round": 5
+        },
+        {
+          "workers": 2,
+          "jobs": 160,
+          "wallMs": 190.069,
+          "round": 5
+        },
+        {
+          "workers": 4,
+          "jobs": 160,
+          "wallMs": 144.65,
+          "round": 5
+        }
+      ],
+      "restartMs": 22.516
+    }
+  },
+  "complete": true
+}

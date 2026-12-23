@@ -1,0 +1,2143 @@
+{
+  "schema": 1,
+  "runners": {
+    "x86_64": {
+      "job": 158628757279,
+      "machine": {
+        "os": "Linux",
+        "kernel": "7.0.0-1020-azure",
+        "arch": "x86_64",
+        "model": "AMD EPYC 9V74 80-Core Processor",
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "utc": "2026-12-23T13:39:04+00:00"
+      },
+      "cases": {
+        "city": {
+          "seed": 1337,
+          "kind": "R",
+          "size": 384,
+          "units": 6,
+          "bytes": 134,
+          "input": "66cac8a111535962e5c5fd1623dd3d476233c2df5b0b233912426c54ca16c65e",
+          "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+          "answers": [
+            "2364",
+            "2437",
+            "2371",
+            "2163",
+            "2438",
+            "2242"
+          ]
+        },
+        "flood": {
+          "seed": 1337,
+          "kind": "T",
+          "size": 262144,
+          "units": 2500000,
+          "bytes": 82604126,
+          "input": "b7858bf32b0e20afa6b89ee85c7b9d54ea70d36e097467f3ffe40ba004e7dbcf",
+          "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+          "answers": null
+        }
+      },
+      "checks": {
+        "randomRoutes": 800,
+        "telemetryRows": 91020,
+        "mixedBatches": 80,
+        "fixedExample": true
+      },
+      "commit": "5cdf3e824cc81f0aee05e6c5940b41a3961f53a0",
+      "run": "51345907225",
+      "languages": {
+        "Blood": {
+          "build": {
+            "version": "blood 0.0.19 (#5e13f0cd, store vintage #c0ae8ad1)",
+            "build": [
+              "blood",
+              "build",
+              "--release",
+              "--opt",
+              "3",
+              "-o",
+              "../../build/blood"
+            ],
+            "buildMs": [
+              9341.57,
+              6.756
+            ],
+            "launch": [
+              "build/blood"
+            ],
+            "bytes": 133592,
+            "source": "a276aa39eb194b8aaa777d2a1df6c456b430cbd472821bf80630ae2aa3c91124"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 10.91523,
+              "cpuMs": 10.829,
+              "peakKiB": 1952,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 231.58383,
+              "cpuMs": 231.452,
+              "peakKiB": 19484,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 13.20015,
+              "cpuMs": 12.676,
+              "peakKiB": 1952,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 248.15994,
+              "cpuMs": 247.971,
+              "peakKiB": 19488,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 10.88974,
+              "cpuMs": 10.812,
+              "peakKiB": 1952,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 248.61714,
+              "cpuMs": 248.517,
+              "peakKiB": 19488,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+            "image": "sha256:488eb80c62a112963144bd7d362a75c3df0c1877395ef060886b4d2296ea5e17",
+            "imageBytes": 79239817,
+            "entry": [
+              "/app/blood"
+            ],
+            "binary": "af5e916c5c06324d990d598d47e4f1667e71de922eafb0ea4905a29ba81d3b81",
+            "limits": [
+              {
+                "mib": 64,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 1047.308,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 825.574,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 826.434,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 843.432,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "C++": {
+          "build": {
+            "version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+            "build": [
+              "g++",
+              "-std=c++20",
+              "-O3",
+              "-s",
+              "src/dispatch.cpp",
+              "-o",
+              "build/cpp"
+            ],
+            "buildMs": [
+              2754.792,
+              497.037
+            ],
+            "launch": [
+              "build/cpp"
+            ],
+            "bytes": 18664,
+            "source": "17d23e8c55d8cd9ec9f2a38911caae782ecee57a4098867772af20e639333e56"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 14.50515,
+              "cpuMs": 14.424,
+              "peakKiB": 4244,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 498.10062,
+              "cpuMs": 497.921,
+              "peakKiB": 15720,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 14.48502,
+              "cpuMs": 14.4,
+              "peakKiB": 4132,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 537.43413,
+              "cpuMs": 537.278,
+              "peakKiB": 15712,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 14.47627,
+              "cpuMs": 14.393,
+              "peakKiB": 4212,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 515.90702,
+              "cpuMs": 515.78,
+              "peakKiB": 15720,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+            "image": "sha256:ce057cf95985f9a9e74dd429f4bfd6a86b81d50ca97110416793aae92b9f9bb6",
+            "imageBytes": 79124889,
+            "entry": [
+              "/app/cpp"
+            ],
+            "binary": "54dc77282fa3001c1936f41f31e8aac7bcd6df02ef244a8576dbc468f1e7ae08",
+            "limits": [
+              {
+                "mib": 64,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 1103.667,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 1012.68,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 1172.978,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 1096.388,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "Go": {
+          "build": {
+            "version": "go version go1.26.11 linux/amd64",
+            "build": [
+              "go",
+              "build",
+              "-trimpath",
+              "-ldflags=-s -w",
+              "-o",
+              "build/go",
+              "src/dispatch.go"
+            ],
+            "buildMs": [
+              7901.081,
+              35.882
+            ],
+            "launch": [
+              "build/go"
+            ],
+            "bytes": 1601698,
+            "source": "0ab674a248cf99d8113b8770316e22bafbe3499c228f9d8874ac44c911cb5a06"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 15.0959,
+              "cpuMs": 15.003,
+              "peakKiB": 3156,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 193.7314,
+              "cpuMs": 193.577,
+              "peakKiB": 20948,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 15.37751,
+              "cpuMs": 15.293,
+              "peakKiB": 3156,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 179.53702,
+              "cpuMs": 179.279,
+              "peakKiB": 20948,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 15.06343,
+              "cpuMs": 14.964,
+              "peakKiB": 3156,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 303.07262,
+              "cpuMs": 302.917,
+              "peakKiB": 20948,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+            "image": "sha256:a501518bd16f33e26b16f05b5760d7d8b77cd0e255c2d8370ead15bf57a3f383",
+            "imageBytes": 80707923,
+            "entry": [
+              "/app/go"
+            ],
+            "binary": "f815c6cbacff28d4740d7e13bc5b92bc00f17bca4959bbccdc9aa045af17cf97",
+            "limits": [
+              {
+                "mib": 64,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 713.631,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 740.726,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 762.588,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 752.856,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "Java": {
+          "build": {
+            "version": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+            "build": [
+              "javac",
+              "-g:none",
+              "-d",
+              "build",
+              "src/Dispatch.java"
+            ],
+            "buildMs": [
+              2945.864,
+              490.583
+            ],
+            "launch": [
+              "java",
+              "-cp",
+              "build",
+              "Dispatch"
+            ],
+            "bytes": 3087,
+            "source": "23d4e2df856ca5dec8b80e78d8ca391f937a77b5c99bee29bc2cfab39e8e9570"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 70.90219,
+              "cpuMs": 70.197,
+              "peakKiB": 41320,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 871.54139,
+              "cpuMs": 859.707,
+              "peakKiB": 78552,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 84.01995,
+              "cpuMs": 83.405,
+              "peakKiB": 41456,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 939.00613,
+              "cpuMs": 930.013,
+              "peakKiB": 76404,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 73.9207,
+              "cpuMs": 73.446,
+              "peakKiB": 41412,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 953.906,
+              "cpuMs": 943.472,
+              "peakKiB": 76244,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "eclipse-temurin@sha256:29a28010cbba870b62ada5c495c258393aef8476c9ba886059de4901024bbd6b",
+            "image": "sha256:5407dd6b0dfa66605f147d041006074276f489101e07dd6ae4b1ba014b4ea3fe",
+            "imageBytes": 319817288,
+            "entry": [
+              "java",
+              "-cp",
+              "/app",
+              "Dispatch"
+            ],
+            "binary": "490708b3899149fe79ef928484021a097a6d7842153604e04648094592487a38",
+            "limits": [
+              {
+                "mib": 64,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 1323.02,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 1257.203,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 1301.832,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 1338.574,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "JavaScript": {
+          "build": {
+            "version": "v22.23.5",
+            "build": null,
+            "buildMs": [],
+            "launch": [
+              "node",
+              "src/dispatch.mjs"
+            ],
+            "bytes": 2723,
+            "source": "65cf6fa2ea8cdf75d1006ccb2efb799ac89db1aa73d29c16883abb34ca1d339d"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 59.02515,
+              "cpuMs": 58.901,
+              "peakKiB": 54312,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 722.86415,
+              "cpuMs": 526.406,
+              "peakKiB": 142756,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 61.30006,
+              "cpuMs": 61.177,
+              "peakKiB": 54304,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 541.17996,
+              "cpuMs": 540.984,
+              "peakKiB": 141632,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 61.82164,
+              "cpuMs": 61.669,
+              "peakKiB": 54344,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 564.40088,
+              "cpuMs": 564.202,
+              "peakKiB": 141652,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202",
+            "image": "sha256:bbe7be42d016d4c220908b36d6e5b92cbe2969993c736e0456d421e15077d9a2",
+            "imageBytes": 230517119,
+            "entry": [
+              "node",
+              "/app/dispatch.mjs"
+            ],
+            "binary": "65cf6fa2ea8cdf75d1006ccb2efb799ac89db1aa73d29c16883abb34ca1d339d",
+            "limits": [
+              {
+                "mib": 64,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 845.077,
+                "exit": 137,
+                "oom": true,
+                "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "ok": false,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 1228.559,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 1180.461,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 1153.262,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "Python": {
+          "build": {
+            "version": "Python 3.12.3",
+            "build": null,
+            "buildMs": [],
+            "launch": [
+              "python3",
+              "-I",
+              "src/dispatch.py"
+            ],
+            "bytes": 2353,
+            "source": "d0fb930129b9b3d1cbc8c40b3ecbdd417a9a5727f6dbfbac4ce51323ac86c350"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 287.76997,
+              "cpuMs": 287.63,
+              "peakKiB": 11016,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 2543.35283,
+              "cpuMs": 2542.96,
+              "peakKiB": 57888,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 289.13895,
+              "cpuMs": 289.027,
+              "peakKiB": 11016,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 2626.0765,
+              "cpuMs": 2625.683,
+              "peakKiB": 57888,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 290.31613,
+              "cpuMs": 290.202,
+              "peakKiB": 10912,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 2788.37981,
+              "cpuMs": 2787.946,
+              "peakKiB": 57816,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "python@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2",
+            "image": "sha256:c7c2aa0809e1e32588bdbd4e30ea66903ecf974954caa521c7471c1f88e06d4d",
+            "imageBytes": 123652092,
+            "entry": [
+              "python3",
+              "-I",
+              "/app/dispatch.py"
+            ],
+            "binary": "d0fb930129b9b3d1cbc8c40b3ecbdd417a9a5727f6dbfbac4ce51323ac86c350",
+            "limits": [
+              {
+                "mib": 64,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 3458.487,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 3636.63,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 3598.38,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 3642.43,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "Rust": {
+          "build": {
+            "version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+            "build": [
+              "rustc",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "codegen-units=1",
+              "-C",
+              "strip=symbols",
+              "--edition=2021",
+              "src/dispatch.rs",
+              "-o",
+              "build/rust"
+            ],
+            "buildMs": [
+              8570.217,
+              198.88
+            ],
+            "launch": [
+              "build/rust"
+            ],
+            "bytes": 357464,
+            "source": "e60de665145b1bfda7ecd5ee4e851b8abd156388256572c2fca971df1dad43a3"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 13.05942,
+              "cpuMs": 12.94,
+              "peakKiB": 2388,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 258.82982,
+              "cpuMs": 258.7,
+              "peakKiB": 14388,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 12.92931,
+              "cpuMs": 12.81,
+              "peakKiB": 2420,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 244.57432,
+              "cpuMs": 244.474,
+              "peakKiB": 14388,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 13.19876,
+              "cpuMs": 13.088,
+              "peakKiB": 2516,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 353.46942,
+              "cpuMs": 353.31,
+              "peakKiB": 14272,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+            "image": "sha256:4a19ef4bff37acb31c31d4991bfd8b1dc46665f4c5342e9bdc75cd24867c572e",
+            "imageBytes": 79463689,
+            "entry": [
+              "/app/rust"
+            ],
+            "binary": "bb9c6aaecd7acc01c3a40821791c89f2c71def2da87b25ba42cd4fa012fe0491",
+            "limits": [
+              {
+                "mib": 64,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 810.696,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 785.477,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 779.752,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 924.916,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        }
+      }
+    },
+    "aarch64": {
+      "job": 158628757077,
+      "machine": {
+        "os": "Linux",
+        "kernel": "7.0.0-1020-azure",
+        "arch": "aarch64",
+        "model": "unknown",
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "utc": "2026-12-23T13:38:47+00:00"
+      },
+      "cases": {
+        "city": {
+          "seed": 1337,
+          "kind": "R",
+          "size": 384,
+          "units": 6,
+          "bytes": 134,
+          "input": "66cac8a111535962e5c5fd1623dd3d476233c2df5b0b233912426c54ca16c65e",
+          "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+          "answers": [
+            "2364",
+            "2437",
+            "2371",
+            "2163",
+            "2438",
+            "2242"
+          ]
+        },
+        "flood": {
+          "seed": 1337,
+          "kind": "T",
+          "size": 262144,
+          "units": 2500000,
+          "bytes": 82604126,
+          "input": "b7858bf32b0e20afa6b89ee85c7b9d54ea70d36e097467f3ffe40ba004e7dbcf",
+          "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+          "answers": null
+        }
+      },
+      "checks": {
+        "randomRoutes": 800,
+        "telemetryRows": 91020,
+        "mixedBatches": 80,
+        "fixedExample": true
+      },
+      "commit": "5cdf3e824cc81f0aee05e6c5940b41a3961f53a0",
+      "run": "51345907225",
+      "languages": {
+        "Blood": {
+          "build": {
+            "version": "blood 0.0.19 (#834b4810, store vintage #c0ae8ad1)",
+            "build": [
+              "blood",
+              "build",
+              "--release",
+              "--opt",
+              "3",
+              "-o",
+              "../../build/blood"
+            ],
+            "buildMs": [
+              2887.912,
+              4.606
+            ],
+            "launch": [
+              "build/blood"
+            ],
+            "bytes": 120448,
+            "source": "a276aa39eb194b8aaa777d2a1df6c456b430cbd472821bf80630ae2aa3c91124"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 8.58327,
+              "cpuMs": 8.526,
+              "peakKiB": 1500,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 204.44329,
+              "cpuMs": 204.383,
+              "peakKiB": 19036,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 8.62254,
+              "cpuMs": 8.552,
+              "peakKiB": 1500,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 213.52522,
+              "cpuMs": 213.47,
+              "peakKiB": 19036,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 8.7013,
+              "cpuMs": 8.623,
+              "peakKiB": 1500,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 297.83765,
+              "cpuMs": 297.749,
+              "peakKiB": 19036,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+            "image": "sha256:c2ebb25e3ef1a8cb93fc7ed703cbc9b39257e573b387480672234dcd572f1a6e",
+            "imageBytes": 101100978,
+            "entry": [
+              "/app/blood"
+            ],
+            "binary": "3aa82e5b772bd234675a7b236a118270e4cec256b5e9eaa78ff1221305c6ced3",
+            "limits": [
+              {
+                "mib": 64,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 487.948,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 451.983,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 470.401,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 463.2,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "C++": {
+          "build": {
+            "version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+            "build": [
+              "g++",
+              "-std=c++20",
+              "-O3",
+              "-s",
+              "src/dispatch.cpp",
+              "-o",
+              "build/cpp"
+            ],
+            "buildMs": [
+              1334.599,
+              343.931
+            ],
+            "launch": [
+              "build/cpp"
+            ],
+            "bytes": 67592,
+            "source": "17d23e8c55d8cd9ec9f2a38911caae782ecee57a4098867772af20e639333e56"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 10.79048,
+              "cpuMs": 10.726,
+              "peakKiB": 3552,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 481.09561,
+              "cpuMs": 481.005,
+              "peakKiB": 15136,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 10.88111,
+              "cpuMs": 10.804,
+              "peakKiB": 3544,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 498.56031,
+              "cpuMs": 498.489,
+              "peakKiB": 15152,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 10.82716,
+              "cpuMs": 10.754,
+              "peakKiB": 3544,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 519.92585,
+              "cpuMs": 519.821,
+              "peakKiB": 15152,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+            "image": "sha256:e8e6649c47a07bb53a7086abe9ad8ff2c3ecb48dc3f7ea6ee1ba2ad92a2dd772",
+            "imageBytes": 101048122,
+            "entry": [
+              "/app/cpp"
+            ],
+            "binary": "3b5b2f287a1d689d3939757543a2c9de66ca26b4c7fda63cbb485a80f1a39510",
+            "limits": [
+              {
+                "mib": 64,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 638.005,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 624.675,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 628.762,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 647.19,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "Go": {
+          "build": {
+            "version": "go version go1.26.12 linux/arm64",
+            "build": [
+              "go",
+              "build",
+              "-trimpath",
+              "-ldflags=-s -w",
+              "-o",
+              "build/go",
+              "src/dispatch.go"
+            ],
+            "buildMs": [
+              4964.528,
+              25.124
+            ],
+            "launch": [
+              "build/go"
+            ],
+            "bytes": 1573026,
+            "source": "0ab674a248cf99d8113b8770316e22bafbe3499c228f9d8874ac44c911cb5a06"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 13.55893,
+              "cpuMs": 13.262,
+              "peakKiB": 3112,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 293.64247,
+              "cpuMs": 293.52,
+              "peakKiB": 20904,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 13.04987,
+              "cpuMs": 12.965,
+              "peakKiB": 3112,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 202.09405,
+              "cpuMs": 201.957,
+              "peakKiB": 20904,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 12.93228,
+              "cpuMs": 12.84,
+              "peakKiB": 3112,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 213.83898,
+              "cpuMs": 213.692,
+              "peakKiB": 20904,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+            "image": "sha256:868416bd26111fa46bb752844989e74a76a1ed8cf2dc654e9a168611e6cf036f",
+            "imageBytes": 102553556,
+            "entry": [
+              "/app/go"
+            ],
+            "binary": "fcc847f9dfe277594a379df31092d7bb10af01442ae60c1167e61a912d7e222a",
+            "limits": [
+              {
+                "mib": 64,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 447.332,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 434.056,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 438.906,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 473.056,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "Java": {
+          "build": {
+            "version": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+            "build": [
+              "javac",
+              "-g:none",
+              "-d",
+              "build",
+              "src/Dispatch.java"
+            ],
+            "buildMs": [
+              354.252,
+              480.522
+            ],
+            "launch": [
+              "java",
+              "-cp",
+              "build",
+              "Dispatch"
+            ],
+            "bytes": 3087,
+            "source": "23d4e2df856ca5dec8b80e78d8ca391f937a77b5c99bee29bc2cfab39e8e9570"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 50.13171,
+              "cpuMs": 49.703,
+              "peakKiB": 38724,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 1732.79325,
+              "cpuMs": 1722.283,
+              "peakKiB": 76324,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 54.84421,
+              "cpuMs": 54.346,
+              "peakKiB": 40396,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 1755.32691,
+              "cpuMs": 1744.803,
+              "peakKiB": 76564,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 54.51052,
+              "cpuMs": 54,
+              "peakKiB": 40396,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 1733.62375,
+              "cpuMs": 1723.407,
+              "peakKiB": 76160,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "eclipse-temurin@sha256:29a28010cbba870b62ada5c495c258393aef8476c9ba886059de4901024bbd6b",
+            "image": "sha256:ba820a6627bb5bb26d062a428a4b339cc2cf9e036bef5903c6d8d521f739c65c",
+            "imageBytes": 341322241,
+            "entry": [
+              "java",
+              "-cp",
+              "/app",
+              "Dispatch"
+            ],
+            "binary": "490708b3899149fe79ef928484021a097a6d7842153604e04648094592487a38",
+            "limits": [
+              {
+                "mib": 64,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 1898.879,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 1795.491,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 1817.183,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 1800.608,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "JavaScript": {
+          "build": {
+            "version": "v22.24.0",
+            "build": null,
+            "buildMs": [],
+            "launch": [
+              "node",
+              "src/dispatch.mjs"
+            ],
+            "bytes": 2723,
+            "source": "65cf6fa2ea8cdf75d1006ccb2efb799ac89db1aa73d29c16883abb34ca1d339d"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 39.61138,
+              "cpuMs": 39.505,
+              "peakKiB": 54216,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 542.82453,
+              "cpuMs": 542.688,
+              "peakKiB": 144072,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 41.6971,
+              "cpuMs": 41.601,
+              "peakKiB": 54220,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 569.1833,
+              "cpuMs": 569.053,
+              "peakKiB": 142776,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 42.64569,
+              "cpuMs": 42.546,
+              "peakKiB": 54216,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 602.04137,
+              "cpuMs": 601.887,
+              "peakKiB": 143672,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202",
+            "image": "sha256:b93d7eb0adfc159ecb7f361186f57a71fd47a70776522f55f6dc86b1e91420cc",
+            "imageBytes": 249393493,
+            "entry": [
+              "node",
+              "/app/dispatch.mjs"
+            ],
+            "binary": "65cf6fa2ea8cdf75d1006ccb2efb799ac89db1aa73d29c16883abb34ca1d339d",
+            "limits": [
+              {
+                "mib": 64,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 710.242,
+                "exit": 137,
+                "oom": true,
+                "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "ok": false,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 917.245,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 900.251,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 862.185,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "Python": {
+          "build": {
+            "version": "Python 3.12.3",
+            "build": null,
+            "buildMs": [],
+            "launch": [
+              "python3",
+              "-I",
+              "src/dispatch.py"
+            ],
+            "bytes": 2353,
+            "source": "d0fb930129b9b3d1cbc8c40b3ecbdd417a9a5727f6dbfbac4ce51323ac86c350"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 242.10425,
+              "cpuMs": 242.011,
+              "peakKiB": 10080,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 2425.89458,
+              "cpuMs": 2425.853,
+              "peakKiB": 56940,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 242.08988,
+              "cpuMs": 242.011,
+              "peakKiB": 10092,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 2427.39023,
+              "cpuMs": 2427.374,
+              "peakKiB": 56940,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 242.68912,
+              "cpuMs": 242.612,
+              "peakKiB": 10092,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 2458.28961,
+              "cpuMs": 2458.222,
+              "peakKiB": 56940,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "python@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2",
+            "image": "sha256:2c29e14be5c88aa4d70453ef8380becb0513d72f39f0d19214eb15cdcc7bc07d",
+            "imageBytes": 149378248,
+            "entry": [
+              "python3",
+              "-I",
+              "/app/dispatch.py"
+            ],
+            "binary": "d0fb930129b9b3d1cbc8c40b3ecbdd417a9a5727f6dbfbac4ce51323ac86c350",
+            "limits": [
+              {
+                "mib": 64,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 2416.825,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 2318.75,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 2470.999,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 2414.328,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        },
+        "Rust": {
+          "build": {
+            "version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+            "build": [
+              "rustc",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "codegen-units=1",
+              "-C",
+              "strip=symbols",
+              "--edition=2021",
+              "src/dispatch.rs",
+              "-o",
+              "build/rust"
+            ],
+            "buildMs": [
+              594.511,
+              200.597
+            ],
+            "launch": [
+              "build/rust"
+            ],
+            "bytes": 398232,
+            "source": "e60de665145b1bfda7ecd5ee4e851b8abd156388256572c2fca971df1dad43a3"
+          },
+          "samples": [
+            {
+              "case": "city",
+              "trial": 1,
+              "wallMs": 9.34123,
+              "cpuMs": 9.274,
+              "peakKiB": 2016,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 1,
+              "wallMs": 223.31801,
+              "cpuMs": 223.221,
+              "peakKiB": 14048,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 2,
+              "wallMs": 9.32319,
+              "cpuMs": 9.251,
+              "peakKiB": 2016,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 2,
+              "wallMs": 276.50545,
+              "cpuMs": 276.415,
+              "peakKiB": 14048,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            },
+            {
+              "case": "city",
+              "trial": 3,
+              "wallMs": 9.57377,
+              "cpuMs": 9.473,
+              "peakKiB": 2016,
+              "exit": 0,
+              "overLimit": false,
+              "output": "4743ceb6cf0f23dcfeae5786525b1b28fa03459c8be1f13a3aec91862a1e0910",
+              "status": "ok"
+            },
+            {
+              "case": "flood",
+              "trial": 3,
+              "wallMs": 264.37942,
+              "cpuMs": 264.3,
+              "peakKiB": 14040,
+              "exit": 0,
+              "overLimit": false,
+              "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+              "status": "ok"
+            }
+          ],
+          "container": {
+            "base": "debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+            "image": "sha256:080f5cf76898628b6306ef34941895905f0c49c5ce143393d9ae1f9911a55aa7",
+            "imageBytes": 101378762,
+            "entry": [
+              "/app/rust"
+            ],
+            "binary": "500639d59a78ed2c34b40fc342132fb2ce651ee8978ead5dd7ebab8528206540",
+            "limits": [
+              {
+                "mib": 64,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 460.785,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 128,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 436.64,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 256,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 449.551,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              },
+              {
+                "mib": 512,
+                "cpus": 1,
+                "trial": 1,
+                "wallMs": 450.421,
+                "exit": 0,
+                "oom": false,
+                "output": "999ceafc49f397cea76f0c2ee6eb1a2ddd6382cbf2f77ef34bfbb2825c4a657d",
+                "ok": true,
+                "diagnostic": ""
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

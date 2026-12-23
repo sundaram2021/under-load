@@ -10,7 +10,7 @@ import {
 } from "simple-icons";
 import { draw } from "./map.js";
 
-const files = import.meta.glob("../../results/*.json", {
+const files = import.meta.glob("./data/*.json", {
   eager: true,
   query: "?url",
   import: "default",
@@ -52,6 +52,9 @@ const groups = [
   "Workers",
   "HTTP + database",
   "Build & startup",
+  "Stress tests",
+  "Containers",
+  "Stability",
 ];
 const table = (cols, rows) =>
   `<div class="scroll"><table><thead><tr>${cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => "<tr>" + r.map((c) => `<td>${c}</td>`).join("") + "</tr>").join("")}</tbody></table></div>`;
@@ -68,6 +71,7 @@ const metrics = {
 const cases = {
   city: "384 × 384",
   region: "2,048 × 2,048",
+  continent: "4,096 × 4,096",
   events: "200K events",
   hotspot: "1M concentrated",
   flood: "2.5M events",
@@ -82,12 +86,19 @@ let data,
   metric = "wallMs",
   group = 0,
   phase = 0,
+  arch = "x86_64",
+  runSet = "native",
+  traffic = "live",
   page = "Results";
 const rows = (
   key,
   name,
   cap = 0,
-  source = key === "gigalog" ? data.large : batch,
+  source = key === "gigalog"
+    ? data.large
+    : key === "continent"
+      ? data.continent
+      : batch,
 ) =>
   (source?.samples || []).filter(
     (r) => r.case === key && r.language === name && r.capMiB === cap,
@@ -122,9 +133,17 @@ function chart(key) {
 function batchPanel() {
   const routing = group === 0;
   const opts = (
-    routing ? ["city", "region"] : ["events", "hotspot", "flood", "gigalog"]
+    routing
+      ? ["city", "region", "continent"]
+      : ["events", "hotspot", "flood", "gigalog"]
   ).filter((k) => k !== "gigalog" || data.large);
-  const test = (selected === "gigalog" ? data.large : batch).cases[selected];
+  const test = (
+    selected === "gigalog"
+      ? data.large
+      : selected === "continent"
+        ? data.continent
+        : batch
+  ).cases[selected];
   const detail = routing
     ? `${test.units} routes · ${fmt(test.size ** 2)} cells · road closures and reopenings`
     : `${fmt(test.units)} log lines · ${fmt(test.size)} tenants · ${fmt(test.bytes / 1e6)} MB input`;
@@ -139,7 +158,7 @@ function batchPanel() {
       "metric",
     )}</div>
     <section class="sheet"><header><div>${intro(routing ? "Shortest paths" : "Incident detection", detail)}</div>
-    <span class="tag">${selected === "gigalog" ? "Single pass" : "Fresh processes"}</span></header>
+    <span class="tag">${["gigalog", "continent"].includes(selected) ? "Single pass" : "Fresh processes"}</span></header>
     ${chart(selected)}</section>
     ${
       routing
@@ -210,6 +229,17 @@ function workerPanel() {
         ]),
     ) +
     intro(
+      "Larger pool",
+      "A second run used 160 route jobs on 112 × 112 grids, with five trials per pool size. Times are medians in ms, including communication and verification.",
+    ) +
+    table(
+      ["Language", "1 worker", "2 workers", "4 workers", "8 workers"],
+      names.map((n) => [
+        label(n),
+        ...[1, 2, 4, 8].map((w) => fmt(times(data.scale8.languages[n], w), 2)),
+      ]),
+    ) +
+    intro(
       "Continuous replay",
       "A short stability check. Memory readings are samples from one warmed worker. A restart includes a forced stop, relaunch, handshake and one verified route.",
     ) +
@@ -230,13 +260,25 @@ function workerPanel() {
   );
 }
 function servicePanel() {
+  const series = data[traffic],
+    get = (n) => series.languages[n],
+    hard = traffic !== "live";
   const n = names.find(get);
   if (!n || !get(n).http) return "No HTTP series recorded.";
   const phases = get(n).http.phases;
   return (
+    switches(
+      [
+        ["live", "10× burst"],
+        ["saturation", "25× shared VM"],
+        ["hosted", "25× separate runner"],
+      ],
+      traffic,
+      "traffic",
+    ) +
     intro(
       "HTTP and PostgreSQL",
-      `Shared loopback gateway · Two workers · ${phases[phase].rate} scheduled requests/s for ${live.seconds} seconds`,
+      `Shared loopback gateway · Two workers · ${phases[phase].rate} scheduled requests/s for ${series.seconds} seconds`,
     ) +
     switches(
       phases.map((s, i) => [i, s.phase]),
@@ -249,6 +291,7 @@ function servicePanel() {
         "Correct / sent",
         "Within 100 ms",
         "503s",
+        "Lost replies",
         "p99, ms",
         "Client lag p99",
       ],
@@ -259,18 +302,25 @@ function servicePanel() {
           s.ok + " / " + s.sent,
           s.onTime,
           s.rejected,
+          s.sent - s.ok - s.rejected,
           fmt(s.p99),
           fmt(s.lag99),
         ];
       }),
     ) +
+    (hard
+      ? note(
+          "Database reconciliation",
+          `Across all five phases, ${fmt(names.reduce((a, n) => a + get(n).http.committed, 0))} rows were committed, including ${fmt(names.reduce((a, n) => a + get(n).http.unacknowledged.length, 0))} writes without a reply. Each stored ID and route cost was checked. Client timeouts and connection errors count as lost replies.`,
+        )
+      : "") +
     note(
       "Shared hardware affected the client",
       "Times start when the request was scheduled. Client lag is the delay before it was sent. Some requests started late, so these results describe this entire setup. They cannot establish a language’s server capacity.",
     ) +
     note(
       "What failed",
-      "The burst raises offered traffic tenfold. The next phase adds 50 ms to a database transaction. We then close both database connections. Each worker reconnects after a failed request. Recovery repeats the usual traffic rate.",
+      `The burst raises scheduled traffic ${hard ? "25×" : "10×"}. The next phase adds ${hard ? 250 : 50} ms to each database transaction. We then close both connections and reconnect each slot after a failed request. The last phase resumes the usual traffic rate.`,
     )
   );
 }
@@ -320,6 +370,248 @@ function buildPanel() {
     )
   );
 }
+
+function stressPanel() {
+  const d = data.pressure,
+    caps = d.limits.filter(Boolean);
+  const sample = (n, c, v) =>
+    d.samples.find(
+      (s) =>
+        s.case === "tenants" &&
+        s.language === n &&
+        s.capMiB === c &&
+        s.variant === v,
+    );
+  const mark = (s) =>
+    s.status === "ok"
+      ? '<span class="badge">OK</span>'
+      : '<span class="badge warn">Limit</span>';
+  const grid = (languages, v) =>
+    table(
+      ["Language", "Peak MiB", ...caps.map((c) => c + " MiB")],
+      languages.map((n) => [
+        label(n),
+        fmt(sample(n, 0, v).peakKiB / 1024, 2),
+        ...caps.map((c) => mark(sample(n, c, v))),
+      ]),
+    );
+  return (
+    intro(
+      "One million active tenants",
+      "Four passes over 1,048,576 IDs. The output includes every ID. Each threshold was tried once. Peak memory comes from the separate unrestricted run.",
+    ) +
+    grid(names, "base") +
+    intro(
+      "Same job with two changes",
+      "Java used a 128 MiB heap with Serial GC. JavaScript wrote output in 64 KiB blocks. Each change was tested separately.",
+    ) +
+    grid(Object.keys(d.variants).sort(), "tuned") +
+    note(
+      "What a limit means",
+      "The sampled process memory crossed the indicated threshold. The Containers tab shows separate tests with kernel-enforced memory limits.",
+    ) +
+    intro(
+      "A gate opens and closes 1,024 times",
+      "A wall divides a 128 × 128 grid. A moving gate forces detours of different lengths. Closing it must return no route. Three launches include the edits that build the wall.",
+    ) +
+    table(
+      [
+        "Language",
+        "Correct runs",
+        "Median time, ms",
+        "Median CPU, ms",
+        "Median peak, MiB",
+      ],
+      names.map((n) => {
+        const rs = d.samples.filter(
+          (s) => s.case === "barrier" && s.language === n,
+        );
+        return [
+          label(n),
+          valid(rs).length + " / " + rs.length,
+          ...Object.entries(metrics).map(([k, v]) =>
+            fmt(median(valid(rs).map((s) => s[k] / v[2])), 2),
+          ),
+        ];
+      }),
+    )
+  );
+}
+const archOptions = [
+  ["x86_64", "x86-64"],
+  ["aarch64", "ARM64"],
+];
+function nativePanel() {
+  const d = data[runSet].runners[arch],
+    quota = data.quotas.runners[arch];
+  const mark = (s) =>
+    s.ok
+      ? '<span class="badge">OK</span>'
+      : `<span class="badge warn">${s.oom ? "OOM" : "Exit " + s.exit}</span>`;
+  const count = (l) =>
+    l ? l.limits.filter((s) => s.mib === 64 && s.ok).length + " / 3" : "—";
+  return (
+    '<div class="toolbar">' +
+    switches(archOptions, arch, "arch") +
+    switches(
+      [
+        ["native", "First run"],
+        ["replica", "Repeat"],
+      ],
+      runSet,
+      "runset",
+    ) +
+    "</div>" +
+    intro(
+      "Native Linux runs",
+      "Three fresh launches per case on the selected runner. The two runs used separate machines. The 32 MiB check, CPU quotas and tuning results below come from the follow-up and stay fixed.",
+    ) +
+    table(
+      ["Language", "City, ms", "2.5M events, ms", "Toolchain"],
+      names.map((n) => {
+        const r = d.languages[n];
+        return [
+          label(n),
+          ...["city", "flood"].map((k) =>
+            fmt(
+              median(
+                r.samples
+                  .filter((s) => s.case === k && s.status === "ok")
+                  .map((s) => s.wallMs),
+              ),
+              2,
+            ),
+          ),
+          esc(r.build.version),
+        ];
+      }),
+    ) +
+    intro(
+      "Docker under memory limits",
+      "One CPU, no network and a read-only filesystem. Each run processes 2.5 million events. OOM means Docker reported an out-of-memory kill. Image size includes the selected base and runtime.",
+    ) +
+    table(
+      [
+        "Language",
+        "Image MiB",
+        "32 MiB",
+        "64 MiB",
+        "128 MiB",
+        "256 MiB",
+        "512 MiB",
+      ],
+      names.map((n) => {
+        const r = d.languages[n].container;
+        return [
+          label(n),
+          fmt(r.imageBytes / 1048576, 2),
+          mark(quota.languages[n].limits.find((s) => s.mib === 32)),
+          ...r.limits.map(mark),
+        ];
+      }),
+    ) +
+    intro(
+      "CPU quotas and repeat trials",
+      "Median container runtime in milliseconds across three launches with 512 MiB available. The last two columns count correct launches in separate 64 MiB trials with one CPU.",
+    ) +
+    table(
+      ["Language", "½ CPU", "1 CPU", "2 CPUs", "64 MiB", "64 MiB tuned"],
+      names.map((n) => {
+        const r = quota.languages[n];
+        return [
+          label(n),
+          ...[0.5, 1, 2].map((c) =>
+            fmt(
+              median(
+                r.limits
+                  .filter((s) => s.cpus === c && s.mib === 512 && s.ok)
+                  .map((s) => s.wallMs),
+              ),
+            ),
+          ),
+          count(r),
+          count(quota.variants[n]),
+        ];
+      }),
+    ) +
+    note(
+      "Reproduce these tests",
+      `The follow-up used a 32 MiB Java heap with Serial GC and the bounded JavaScript buffer. A dash means no variant was tested. <a href="${repo}/actions/runs/${d.run}">Native run ↗</a> · <a href="${repo}/actions/runs/${quota.run}">Quota run ↗</a>`,
+    )
+  );
+}
+function stabilityPanel() {
+  const d = data.endurance,
+    pts = d.checkpoints,
+    last = pts.at(-1);
+  const max = Math.max(...pts.flatMap((p) => Object.values(p.rssKiB))) / 1024;
+  function trace(n) {
+    const samples = pts.map((p) => p.rssKiB[n] / 1024);
+    const line = samples
+      .map(
+        (y, i) =>
+          `${(pts[i].seconds / last.seconds) * 230},${32 - (30 * y) / max}`,
+      )
+      .join(" ");
+    return [
+      label(n),
+      fmt(samples[0], 2),
+      `<svg class="trend" role="img" aria-label="${n} memory over time, 0 to ${fmt(max, 2)} MiB" viewBox="0 0 230 35"><path d="M0 32H230" stroke="#d2ded8"/><polyline points="${line}" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,
+      fmt(Math.max(...samples), 2),
+      fmt(samples.at(-1), 2),
+    ];
+  }
+  return (
+    intro(
+      `${fmt(last.seconds / 60)} minutes in the same processes`,
+      `${fmt(last.roundsPerWorker)} checked batches per language. The seven workers stay in sync, alternating route and log jobs. All memory traces use the same scale, from 0 to ${fmt(max, 2)} MiB.`,
+    ) +
+    table(
+      [
+        "Language",
+        "Start MiB",
+        "Resident memory",
+        "Max sampled MiB",
+        "End MiB",
+      ],
+      names.map(trace),
+    ) +
+    note(
+      "Observation window",
+      d.complete
+        ? "The recorded stability run reached its target."
+        : "This is a saved checkpoint of a 24-hour target. It covers only the interval shown. A rise in sampled memory alone cannot establish a leak.",
+    ) +
+    intro(
+      "Direct TCP and a forced restart",
+      "Each process receives mixed jobs on a loopback TCP connection. The table shows median batch times for 256 jobs. The 16-process run shares eight logical CPUs. The final column includes a forced stop after sending half a job, a new connection and a verified replay.",
+    ) +
+    table(
+      [
+        "Language",
+        "1 process, ms",
+        "8 processes, ms",
+        "16 processes, ms",
+        "Retry, ms",
+      ],
+      names.map((n) => {
+        const r = data.transport.languages[n];
+        return [
+          label(n),
+          ...[1, 8, 16].map((w) =>
+            fmt(
+              median(
+                r.samples.filter((s) => s.workers === w).map((s) => s.wallMs),
+              ),
+            ),
+          ),
+          fmt(r.retryMs, 2),
+        ];
+      }),
+    )
+  );
+}
+
 function renderPanel() {
   document.querySelector("#panel").innerHTML = [
     batchPanel,
@@ -328,6 +620,9 @@ function renderPanel() {
     workerPanel,
     servicePanel,
     buildPanel,
+    stressPanel,
+    nativePanel,
+    stabilityPanel,
   ][group]();
 }
 function findings() {
@@ -344,7 +639,7 @@ function findings() {
   return (
     intro(
       "What changed under load",
-      "These findings belong to the recorded programs and host. All tables follow alphabetical order.",
+      "These findings describe the recorded programs and machines. All tables follow alphabetical order.",
     ) +
     note(
       "The answers stayed consistent",
@@ -384,10 +679,24 @@ function findings() {
         " recovery requests succeeded. Each successful response was matched with its stored row.",
     ) +
     note(
-      "The stability window was short",
+      "Repeated work and recovery",
       "The workers verified " +
         fmt(hot) +
-        " more routes across seven 20-second runs. This checks repeated use in one process. A 24-hour trial and an isolated hardware rerun remain open.",
+        " more routes across seven 20-second runs. A separate mixed run reached " +
+        fmt(data.endurance.checkpoints.at(-1).seconds / 60) +
+        " minutes with the same seven processes. All seven also replayed the interrupted TCP job correctly after a forced stop.",
+    ) +
+    note(
+      "The larger map",
+      `Each engine returned ${data.continent.cases.continent.answers.map((x) => fmt(+x)).join(" and ")} on 16,777,216 cells. In the moving-gate test all 21 runs correctly handled both a detour and a fully blocked road.`,
+    ) +
+    note(
+      "Two processor architectures",
+      `Both native runners verified all route and log outputs. Docker reported an out-of-memory kill at 64 MiB for the original JavaScript worker on each architecture. With 64 KiB output blocks, ${fmt(Object.values(data.quotas.runners).reduce((a, r) => a + r.variants.JavaScript.limits.filter((s) => s.ok).length, 0))} of six repeat trials finished correctly.`,
+    ) +
+    note(
+      "A heavier burst",
+      `The local client scheduled 1,000 requests per second for two seconds per language. Of 14,000 attempts, ${fmt(names.reduce((a, n) => a + data.saturation.languages[n].http.phases[1].ok, 0))} returned the verified answer. The separate GitHub runner returned ${fmt(names.reduce((a, n) => a + data.hosted.languages[n].http.phases[1].ok, 0))}. Client delay and the shared gateway affected both measurements.`,
     )
   );
 }
@@ -396,15 +705,15 @@ function methods() {
   return (
     intro(
       "How the study works",
-      "One project, seven implementations and two independent checks.",
+      "One project, seven implementations and independent checks for each task.",
     ) +
     note(
       "01   /   Routes",
-      "Every cell charges one to nine units to enter, or blocks access. All workers use ten rotating distance buckets. A separate Python solver uses a binary heap and verifies every route.",
+      "Every cell charges one to nine units to enter, or blocks access. All workers use ten rotating distance buckets. A Python solver checks generated maps with a binary heap. The moving-gate test checks the exact distance required by each detour.",
     ) +
     note(
       "02   /   Events",
-      "Only /dispatch/ paths count. An event fails at 250 ms or above, or at status 500 or above. The verifier tracks the previous successful event to check each failure streak.",
+      "Only /dispatch/ paths count. An event fails at 250 ms or above, or at status 500 or above. The baseline verifier tracks the last successful event. The million-tenant input uses a known sequence per ID.",
     ) +
     note(
       "03   /   Measurements",
@@ -412,10 +721,16 @@ function methods() {
     ) +
     note(
       "04   /   Limits",
-      "These observations came from a shared virtual machine. CPU affinity kept the engines on designated logical CPUs. Other tasks ran concurrently. Timing varied considerably. There are no electricity readings, cloud invoices, productivity scores or full-day stability measurements.",
+      "The original Linux VM and the GitHub runners are shared machines. CPU affinity kept the engines on designated logical CPUs. Other tasks ran concurrently. Timing varied considerably. There are no electricity readings, cloud invoices, productivity scores or full-day stability measurements.",
+    ) +
+    note(
+      "05   /   Stress tests",
+      "Sampled memory tests and Docker limits use different inputs and enforcement. Direct TCP runs use one connection per worker. The HTTP client and PostgreSQL gateway share a separate event loop. See the full <a href='" +
+        repo +
+        "/blob/main/docs/extended.md'>experiment notes ↗</a> for the procedure and limitations.",
     ) +
     intro(
-      "Toolchains",
+      "Original toolchains",
       esc(batch.machine.model) +
         " · " +
         batch.machine.arch +
@@ -464,6 +779,9 @@ app.addEventListener("click", (e) => {
     if (d.case) selected = d.case;
     if (d.metric) metric = d.metric;
     if (d.phase) phase = +d.phase;
+    if (d.arch) arch = d.arch;
+    if (d.runset) runSet = d.runset;
+    if (d.traffic) traffic = d.traffic;
     renderPanel();
   }
   const key = Object.keys(d)[0];
@@ -476,7 +794,10 @@ async function init() {
     await Promise.all(
       Object.entries(sources).map(async ([k, url]) => [
         k,
-        await (await fetch(url)).json(),
+        await fetch(url).then((r) => {
+          if (!r.ok) throw new Error("Missing evidence " + k);
+          return r.json();
+        }),
       ]),
     ),
   );
@@ -486,5 +807,5 @@ async function init() {
 init().catch((err) => {
   console.error(err);
   app.textContent =
-    "The evidence files could not be loaded. Run the viewer from the repository using Vite.";
+    "The evidence files could not be loaded. Check the bundled data and reload the page.";
 });

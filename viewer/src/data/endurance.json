@@ -1,0 +1,843 @@
+{
+  "schema": 1,
+  "machine": {
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "arch": "x86_64",
+    "model": "AMD EPYC 9V74 80-Core Processor",
+    "cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "utc": "2026-12-23T13:28:50+00:00"
+  },
+  "targetSeconds": 86400,
+  "secondsBetweenRounds": 0.25,
+  "complete": false,
+  "checkpoints": [
+    {
+      "seconds": 0.21,
+      "roundsPerWorker": 1,
+      "rssKiB": {
+        "Blood": 784,
+        "C++": 1744,
+        "Go": 1872,
+        "Java": 40412,
+        "JavaScript": 43392,
+        "Python": 6272,
+        "Rust": 1156
+      }
+    },
+    {
+      "seconds": 15.258,
+      "roundsPerWorker": 61,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 3072,
+        "Java": 48164,
+        "JavaScript": 48884,
+        "Python": 6276,
+        "Rust": 1176
+      }
+    },
+    {
+      "seconds": 30.492,
+      "roundsPerWorker": 121,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 4204,
+        "Java": 49876,
+        "JavaScript": 49716,
+        "Python": 6276,
+        "Rust": 1176
+      }
+    },
+    {
+      "seconds": 45.666,
+      "roundsPerWorker": 181,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 5348,
+        "Java": 51704,
+        "JavaScript": 49728,
+        "Python": 6276,
+        "Rust": 1176
+      }
+    },
+    {
+      "seconds": 60.034,
+      "roundsPerWorker": 237,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6284,
+        "Java": 53284,
+        "JavaScript": 49784,
+        "Python": 6276,
+        "Rust": 1176
+      }
+    },
+    {
+      "seconds": 75.233,
+      "roundsPerWorker": 297,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6284,
+        "Java": 62812,
+        "JavaScript": 49784,
+        "Python": 6276,
+        "Rust": 1176
+      }
+    },
+    {
+      "seconds": 90.347,
+      "roundsPerWorker": 356,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6288,
+        "Java": 64476,
+        "JavaScript": 49788,
+        "Python": 6276,
+        "Rust": 1176
+      }
+    },
+    {
+      "seconds": 105.515,
+      "roundsPerWorker": 416,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6464,
+        "Java": 66228,
+        "JavaScript": 49860,
+        "Python": 6276,
+        "Rust": 1176
+      }
+    },
+    {
+      "seconds": 120.529,
+      "roundsPerWorker": 475,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6464,
+        "Java": 67884,
+        "JavaScript": 49860,
+        "Python": 6276,
+        "Rust": 1176
+      }
+    },
+    {
+      "seconds": 135.599,
+      "roundsPerWorker": 535,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6464,
+        "Java": 69592,
+        "JavaScript": 49968,
+        "Python": 6276,
+        "Rust": 1176
+      }
+    },
+    {
+      "seconds": 150.794,
+      "roundsPerWorker": 595,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6528,
+        "Java": 71272,
+        "JavaScript": 49968,
+        "Python": 6276,
+        "Rust": 1176
+      }
+    },
+    {
+      "seconds": 166.021,
+      "roundsPerWorker": 655,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6528,
+        "Java": 72944,
+        "JavaScript": 49972,
+        "Python": 6276,
+        "Rust": 1176
+      }
+    },
+    {
+      "seconds": 181.062,
+      "roundsPerWorker": 713,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6496,
+        "Java": 74552,
+        "JavaScript": 49996,
+        "Python": 6276,
+        "Rust": 1140
+      }
+    },
+    {
+      "seconds": 196.247,
+      "roundsPerWorker": 772,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6496,
+        "Java": 76212,
+        "JavaScript": 50000,
+        "Python": 6276,
+        "Rust": 1140
+      }
+    },
+    {
+      "seconds": 211.325,
+      "roundsPerWorker": 829,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6552,
+        "Java": 77792,
+        "JavaScript": 50028,
+        "Python": 6276,
+        "Rust": 1140
+      }
+    },
+    {
+      "seconds": 226.536,
+      "roundsPerWorker": 882,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6552,
+        "Java": 79284,
+        "JavaScript": 50088,
+        "Python": 6276,
+        "Rust": 1140
+      }
+    },
+    {
+      "seconds": 241.762,
+      "roundsPerWorker": 940,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6584,
+        "Java": 80920,
+        "JavaScript": 50108,
+        "Python": 6276,
+        "Rust": 1140
+      }
+    },
+    {
+      "seconds": 256.925,
+      "roundsPerWorker": 995,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6636,
+        "Java": 82448,
+        "JavaScript": 50140,
+        "Python": 6276,
+        "Rust": 1140
+      }
+    },
+    {
+      "seconds": 272.115,
+      "roundsPerWorker": 1051,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6636,
+        "Java": 84028,
+        "JavaScript": 50144,
+        "Python": 6276,
+        "Rust": 1140
+      }
+    },
+    {
+      "seconds": 287.256,
+      "roundsPerWorker": 1109,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6636,
+        "Java": 85632,
+        "JavaScript": 50008,
+        "Python": 6276,
+        "Rust": 1140
+      }
+    },
+    {
+      "seconds": 300.466,
+      "roundsPerWorker": 1160,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6636,
+        "Java": 87068,
+        "JavaScript": 50068,
+        "Python": 6276,
+        "Rust": 1140
+      }
+    },
+    {
+      "seconds": 315.508,
+      "roundsPerWorker": 1219,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6640,
+        "Java": 88708,
+        "JavaScript": 50108,
+        "Python": 6276,
+        "Rust": 1140
+      }
+    },
+    {
+      "seconds": 330.638,
+      "roundsPerWorker": 1278,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6640,
+        "Java": 90360,
+        "JavaScript": 50112,
+        "Python": 6276,
+        "Rust": 1140
+      }
+    },
+    {
+      "seconds": 345.889,
+      "roundsPerWorker": 1337,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6640,
+        "Java": 92004,
+        "JavaScript": 50128,
+        "Python": 6276,
+        "Rust": 1140
+      }
+    },
+    {
+      "seconds": 361.053,
+      "roundsPerWorker": 1397,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6644,
+        "Java": 93692,
+        "JavaScript": 50140,
+        "Python": 6276,
+        "Rust": 1140
+      }
+    },
+    {
+      "seconds": 376.14,
+      "roundsPerWorker": 1456,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6644,
+        "Java": 94896,
+        "JavaScript": 50228,
+        "Python": 6276,
+        "Rust": 1140
+      }
+    },
+    {
+      "seconds": 391.254,
+      "roundsPerWorker": 1515,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6644,
+        "Java": 96532,
+        "JavaScript": 50228,
+        "Python": 6276,
+        "Rust": 1140
+      }
+    },
+    {
+      "seconds": 406.607,
+      "roundsPerWorker": 1573,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6644,
+        "Java": 96916,
+        "JavaScript": 50240,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 421.665,
+      "roundsPerWorker": 1632,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6644,
+        "Java": 96916,
+        "JavaScript": 50240,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 436.96,
+      "roundsPerWorker": 1686,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6644,
+        "Java": 96916,
+        "JavaScript": 50272,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 452.148,
+      "roundsPerWorker": 1746,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6644,
+        "Java": 96916,
+        "JavaScript": 50308,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 467.35,
+      "roundsPerWorker": 1803,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6648,
+        "Java": 99212,
+        "JavaScript": 50352,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 482.419,
+      "roundsPerWorker": 1860,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6648,
+        "Java": 99212,
+        "JavaScript": 50352,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 498.055,
+      "roundsPerWorker": 1915,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6648,
+        "Java": 99212,
+        "JavaScript": 50372,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 513.226,
+      "roundsPerWorker": 1970,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6648,
+        "Java": 99212,
+        "JavaScript": 50372,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 528.334,
+      "roundsPerWorker": 2018,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6648,
+        "Java": 99212,
+        "JavaScript": 50424,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 543.467,
+      "roundsPerWorker": 2063,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6652,
+        "Java": 99212,
+        "JavaScript": 50444,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 558.527,
+      "roundsPerWorker": 2107,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6652,
+        "Java": 99212,
+        "JavaScript": 50448,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 573.669,
+      "roundsPerWorker": 2161,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6652,
+        "Java": 99212,
+        "JavaScript": 50468,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 588.868,
+      "roundsPerWorker": 2213,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6652,
+        "Java": 99212,
+        "JavaScript": 50468,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 600.304,
+      "roundsPerWorker": 2245,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6652,
+        "Java": 99212,
+        "JavaScript": 50516,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 615.398,
+      "roundsPerWorker": 2302,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6652,
+        "Java": 99212,
+        "JavaScript": 50516,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 630.651,
+      "roundsPerWorker": 2356,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6652,
+        "Java": 99212,
+        "JavaScript": 50528,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 645.779,
+      "roundsPerWorker": 2409,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6648,
+        "Java": 99212,
+        "JavaScript": 50552,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 661.258,
+      "roundsPerWorker": 2456,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6648,
+        "Java": 99216,
+        "JavaScript": 50612,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 676.929,
+      "roundsPerWorker": 2504,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6648,
+        "Java": 99216,
+        "JavaScript": 50612,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 691.993,
+      "roundsPerWorker": 2562,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6648,
+        "Java": 99216,
+        "JavaScript": 50612,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 707.057,
+      "roundsPerWorker": 2616,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6648,
+        "Java": 99216,
+        "JavaScript": 50664,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 722.116,
+      "roundsPerWorker": 2664,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6648,
+        "Java": 99216,
+        "JavaScript": 50696,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 737.272,
+      "roundsPerWorker": 2720,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6648,
+        "Java": 99216,
+        "JavaScript": 50696,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 752.664,
+      "roundsPerWorker": 2778,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6648,
+        "Java": 99216,
+        "JavaScript": 50708,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 767.916,
+      "roundsPerWorker": 2835,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6648,
+        "Java": 99216,
+        "JavaScript": 50724,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 783.117,
+      "roundsPerWorker": 2886,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6648,
+        "Java": 99216,
+        "JavaScript": 50724,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 798.219,
+      "roundsPerWorker": 2943,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6648,
+        "Java": 99500,
+        "JavaScript": 50820,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 813.427,
+      "roundsPerWorker": 3001,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6648,
+        "Java": 99500,
+        "JavaScript": 50820,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 828.555,
+      "roundsPerWorker": 3060,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6644,
+        "Java": 99496,
+        "JavaScript": 50824,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 843.775,
+      "roundsPerWorker": 3116,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6644,
+        "Java": 99496,
+        "JavaScript": 50832,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 858.962,
+      "roundsPerWorker": 3174,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6644,
+        "Java": 99496,
+        "JavaScript": 50880,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 874.167,
+      "roundsPerWorker": 3230,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6644,
+        "Java": 99496,
+        "JavaScript": 50908,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 889.351,
+      "roundsPerWorker": 3287,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6644,
+        "Java": 99496,
+        "JavaScript": 50944,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 900.205,
+      "roundsPerWorker": 3329,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6644,
+        "Java": 99496,
+        "JavaScript": 50944,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    },
+    {
+      "seconds": 1200.223,
+      "roundsPerWorker": 4491,
+      "rssKiB": {
+        "Blood": 820,
+        "C++": 1764,
+        "Go": 6648,
+        "Java": 99520,
+        "JavaScript": 51456,
+        "Python": 6276,
+        "Rust": 1136
+      }
+    }
+  ],
+  "input": "b9558e5866bdff5055a4dd741b9fbff9e997ffd76bc058c1b9e5f4b0a25ea965",
+  "output": "4567bd1b36d5d4c426e22b7bcc8b02af791c953a0a3a9945084e29fd4701444c",
+  "sources": {
+    "Blood": "a276aa39eb194b8aaa777d2a1df6c456b430cbd472821bf80630ae2aa3c91124",
+    "C++": "17d23e8c55d8cd9ec9f2a38911caae782ecee57a4098867772af20e639333e56",
+    "Go": "0ab674a248cf99d8113b8770316e22bafbe3499c228f9d8874ac44c911cb5a06",
+    "Java": "23d4e2df856ca5dec8b80e78d8ca391f937a77b5c99bee29bc2cfab39e8e9570",
+    "JavaScript": "65cf6fa2ea8cdf75d1006ccb2efb799ac89db1aa73d29c16883abb34ca1d339d",
+    "Python": "d0fb930129b9b3d1cbc8c40b3ecbdd417a9a5727f6dbfbac4ce51323ac86c350",
+    "Rust": "e60de665145b1bfda7ecd5ee4e851b8abd156388256572c2fca971df1dad43a3"
+  }
+}

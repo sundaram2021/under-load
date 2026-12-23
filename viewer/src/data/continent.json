@@ -1,0 +1,121 @@
+{
+  "machine": {
+    "os": "Linux",
+    "kernel": "6.18.64",
+    "arch": "x86_64",
+    "model": "AMD EPYC 9V74 80-Core Processor",
+    "cpus": [
+      7
+    ],
+    "utc": "2026-12-23T13:43:19+00:00"
+  },
+  "cases": {
+    "continent": {
+      "kind": "R",
+      "size": 4096,
+      "seed": 1337,
+      "units": 2,
+      "bytes": 68,
+      "input": "5f969c3fb7cab844917e967b3c005598b8624cf8e91796266826ee1482b44256",
+      "output": "3577b6af523f817ebcc739ff696684c490b43f8ff5d49e1b45a7b237f78d46dd",
+      "answers": [
+        "24433",
+        "23208"
+      ]
+    }
+  },
+  "samples": [
+    {
+      "case": "continent",
+      "language": "C++",
+      "round": 1,
+      "capMiB": 0,
+      "wallMs": 1461.34438,
+      "cpuMs": 1459.406,
+      "peakKiB": 34560,
+      "exit": 0,
+      "overLimit": false,
+      "output": "3577b6af523f817ebcc739ff696684c490b43f8ff5d49e1b45a7b237f78d46dd",
+      "status": "ok"
+    },
+    {
+      "case": "continent",
+      "language": "JavaScript",
+      "round": 1,
+      "capMiB": 0,
+      "wallMs": 9847.57349,
+      "cpuMs": 9836.673,
+      "peakKiB": 95204,
+      "exit": 0,
+      "overLimit": false,
+      "output": "3577b6af523f817ebcc739ff696684c490b43f8ff5d49e1b45a7b237f78d46dd",
+      "status": "ok"
+    },
+    {
+      "case": "continent",
+      "language": "Go",
+      "round": 1,
+      "capMiB": 0,
+      "wallMs": 3893.05275,
+      "cpuMs": 3885.963,
+      "peakKiB": 51848,
+      "exit": 0,
+      "overLimit": false,
+      "output": "3577b6af523f817ebcc739ff696684c490b43f8ff5d49e1b45a7b237f78d46dd",
+      "status": "ok"
+    },
+    {
+      "case": "continent",
+      "language": "Java",
+      "round": 1,
+      "capMiB": 0,
+      "wallMs": 3817.41063,
+      "cpuMs": 3806.49,
+      "peakKiB": 91716,
+      "exit": 0,
+      "overLimit": false,
+      "output": "3577b6af523f817ebcc739ff696684c490b43f8ff5d49e1b45a7b237f78d46dd",
+      "status": "ok"
+    },
+    {
+      "case": "continent",
+      "language": "Blood",
+      "round": 1,
+      "capMiB": 0,
+      "wallMs": 1137.64563,
+      "cpuMs": 1136.297,
+      "peakKiB": 33680,
+      "exit": 0,
+      "overLimit": false,
+      "output": "3577b6af523f817ebcc739ff696684c490b43f8ff5d49e1b45a7b237f78d46dd",
+      "status": "ok"
+    },
+    {
+      "case": "continent",
+      "language": "Python",
+      "round": 1,
+      "capMiB": 0,
+      "wallMs": 70633.96791,
+      "cpuMs": 67497.027,
+      "peakKiB": 39464,
+      "exit": 0,
+      "overLimit": false,
+      "output": "3577b6af523f817ebcc739ff696684c490b43f8ff5d49e1b45a7b237f78d46dd",
+      "status": "ok"
+    },
+    {
+      "case": "continent",
+      "language": "Rust",
+      "round": 1,
+      "capMiB": 0,
+      "wallMs": 1635.92731,
+      "cpuMs": 1635.663,
+      "peakKiB": 34036,
+      "exit": 0,
+      "overLimit": false,
+      "output": "3577b6af523f817ebcc739ff696684c490b43f8ff5d49e1b45a7b237f78d46dd",
+      "status": "ok"
+    }
+  ],
+  "complete": true
+}

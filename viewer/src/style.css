@@ -726,3 +726,32 @@ footer {
     white-space: normal;
   }
 }
+.trend {
+  display: block;
+  width: 230px;
+  color: var(--green);
+}
+aside a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tabs {
+  gap: 20px;
+  justify-content: space-between;
+}
+@media (max-width: 1100px) {
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .tabs button {
+    height: 40px;
+  }
+}
+@media (max-width: 670px) {
+  .trend {
+    width: 145px;
+  }
+}

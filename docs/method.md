@@ -25,7 +25,7 @@ python3 -m pip install -r requirements-live.txt
 python3 -m bench.live --database --workers 4 --jobs 48 --side 72 --repeats 3 --seconds 3 --rate 20 --soak 20
 ```
 
-Omitting --database runs only the worker experiments. Set --soak 86400 for a day **per implementation**. Worker counts of 8 and 16 require that many available logical CPUs. These extended settings were not part of the recorded run. A complete one-day pass across seven languages requires at least seven days when run sequentially.
+Omitting --database runs only the worker experiments. Set --soak 86400 for a day **per implementation**. Worker counts of 8 and 16 require that many available logical CPUs. These settings are separate from the original 48-job run. A complete one-day pass across seven languages requires at least seven days when run sequentially.
 
 ## The two jobs
 
@@ -70,7 +70,7 @@ Input size and distribution change together in some cases. Differences cannot be
 - Peak RSS is the kernel's process high-water mark in KiB. The pressure experiment additionally polls VmHWM roughly every 2 ms and stops a process above its threshold. The final wait4 value also counts. Polling introduces delay. An RSS crossing is distinct from a kernel-enforced container out-of-memory event.
 - The order within each case rotates by seeded shuffle. Startup, city and events have ten independent launches each. Region, flood, hotspot and both RSS thresholds have three. The largest replay is a single pass. Chart dots are individual samples. Medians exclude unsuccessful runs. Always check the spread.
 - Compile measurements remove the output artifact and then run the same command twice. The language-specific toolchain caches can persist. The edit experiment uses a fresh source tree, primes it at 250 ms, then applies three unique rule changes. Test time includes launching the edited worker. No time is assigned to human productivity.
-- Only the standalone executable, class or script is counted as artifact size. Runtime installations, shared libraries, full container sizes and dependency downloads are outside this boundary.
+- Only the standalone executable, class or script is counted as artifact size in the original study. Runtime installations, shared libraries, full container sizes and dependency downloads are outside this boundary.
 - Optionally set UL_ENERGY_UJ to a readable Linux package energy counter in microjoules. Batch samples record the difference as packageJ when it is nonnegative. Use exclusive hardware and short trials to avoid wraparound. This is package energy for the whole interval, not process energy. The host used here exposed no counter or itemized cloud billing.
 
 ## Live service
@@ -86,3 +86,36 @@ Each raw trace row stores HTTP status (zero for a transport failure), elapsed mi
 ## Limits of the recorded machine
 
 This was a shared, virtualized x86-64 Linux machine with nine logical CPUs visible. The runner pinned the batch worker to CPU 8. The follow-up probes used 7, the large run used 6, and the live process group used 0–5. Some workloads, fixture generation, builds and viewer checks overlapped. CPU affinity does not remove contention for physical CPU time, disk or memory bandwidth. Runs were noisy. The data is suitable for correctness, observed pressure and recovery findings. Hardware-independent speed claims would require a repeat on an isolated host.
+
+## Extended experiments
+
+[Results and boundaries](extended.md) · [Individual runs](../results/)
+
+Build with `python3 -m bench.run --verify` and use the same source revision for all local tests. Allow temporary disk space for input, output and compiled workers. The following commands run from the repository root. Change the CPU mask for the larger map on a machine without logical CPU 7.
+
+```sh
+taskset -c 7 python3 -m bench.continent
+python3 -m bench.pressure
+python3 -m bench.live --workers 8 --jobs 160 --side 112 --repeats 5 --soak 0 --out build/scale8.json
+python3 -m bench.transport
+python3 -m bench.saturation
+python3 -m bench.endurance --seconds 86400
+```
+
+- **Continent** uses the original random terrain rules and a binary-heap reference solver. Only one fresh launch per language was recorded. The benchmark checks the entire answer.
+- **Pressure** uses a permutation of 2²⁰ IDs per pass with odd stride 65,537. The first delay is ID modulo 250. A 503 follows, then a filtered /dispatcher/ request and finally a slow success. The last two accepted events are both incidents. The wall oracle adds the horizontal distance, twice the gate row and the gate's excess cost. The two tests share a seeded shuffle, CPU 8 and the local RSS monitor. `tests/test_extended.py` cross-checks the wall formula against the heap solver on a smaller map.
+- **Scale and transport** require eight visible logical CPUs. The TCP driver attaches an accepted loopback socket to each worker's standard streams. The same 32-job mix repeats eight times, shuffled with seed 904. There is one outstanding request per active connection. Latency samples are grouped by worker. Each retry starts after the client writes half an input. The test confirms SIGKILL and full output on a new connection. It cannot tell how much of that input the killed worker consumed.
+- **Saturation** needs the live dependencies and a disposable `UL_DSN` as described above. The two-second phases use jobs from 64 maps of side 96. After a client timeout, the runner drains outstanding work before moving on. A client error has trace status zero. Each unacknowledged ID must correspond to a transport error and a correct database row. No missed reply counts as a success. The initial local run was discarded on a reconciliation error. The second complete run used the revised verifier. It overlapped other work on the shared VM. The [hosted rerun](../.github/workflows/service.yml) runs alone in its job. Both runs use the same schedule and a shared client and gateway.
+- **Endurance** keeps all seven processes running simultaneously. All receive the same next job at least 250 ms after the prior round began. Synchronous rounds make this a stability test. Each checkpoint records completed round counts and current resident memory. The saved run covers the first 20 minutes of a 24-hour target. For a shorter reproduction use `--seconds 1200`. The harness writes progress to `build/endurance.json`. It never combines different processes to claim a longer run.
+
+### Native runners and containers
+
+The [paired workflow](../.github/workflows/native.yml) downloads a verified Blood release for each native architecture. It runs `python3 -m bench.native` followed by `python3 -m bench.quotas`. To repeat locally use Linux with Docker, the build prerequisites and outbound access for base images. The first command builds all seven, verifies them and prepares two inputs. The second expects the same compiled workers and flood input. Both are available on standard runners for public repositories. Neither workflow publishes an image.
+
+Every Docker test uses a read-only application image, networking disabled and equal memory and memory-plus-swap limits. Docker reports the state after exit. The reported image size is Docker's Size property. Follow-up lifetimes span StartedAt to FinishedAt. All images include the worker file and its selected base. Native executables use Debian slim, Java uses Temurin, JavaScript uses Node and Python uses CPython. The evidence preserves the resolved base digests. The workflows resolve tags for new runs, so reruns may select newer runtimes. Build toolchain versions refer to programs outside Docker.
+
+The [first paired workflow](https://github.com/sundaram2021/under-load/actions/runs/51345102913) generated `native.json`. The [second pair](https://github.com/sundaram2021/under-load/actions/runs/51345907225) generated `replica.json` and `quotas.json`. Each JSON file groups runner log records by architecture and includes the source commit, run and job IDs. The earlier setup attempt with a missing Java environment variable did not produce a complete pair and is excluded. Counts cover only the recorded pairs. The two baseline matrices each have 56 container trials. The follow-up has 126 quota trials, 42 additional baseline trials at 64 MiB, 12 modified trials at 64 MiB and 14 at 32 MiB.
+
+### Viewer snapshots
+
+Use `python3 -m bench.sync_viewer` after reviewing new results. The command copies each JSON file into `viewer/src/data`. Run `python3 -m unittest discover -s tests -v` to check references, sample counts, report tables and byte equality of the two directories. The [verification job](../.github/workflows/verify.yml) copies only `viewer/` into a temporary directory, installs its locked packages and tests the production build on three viewport widths.
