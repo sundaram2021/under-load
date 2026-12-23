@@ -1,0 +1,19 @@
+{
+  "name": "under-load-viewer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "8.4.5"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "simple-icons": "16.41.0"
+  }
+}

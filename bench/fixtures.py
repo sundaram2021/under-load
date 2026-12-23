@@ -1,4 +1,5 @@
 """Reproducible workloads and independent output oracles. Run outside timed samples."""
+
 from array import array
 from hashlib import sha256
 from heapq import heappop, heappush
@@ -24,7 +25,7 @@ def shortest(terrain, n, a, b):
     # Deliberately use plain Dijkstra, no padding or cyclic queue.
     if not terrain[a] or not terrain[b]:
         return -1
-    best = array("I", [2**32-1]) * len(terrain)
+    best = array("I", [2**32 - 1]) * len(terrain)
     best[a] = 0
     queue = [(0, a)]
     while queue:
@@ -53,18 +54,20 @@ def routes(n, seed, count, random_edits=False):
     out = []
     for i in range(count):
         if random_edits:
-            a, b, cell = (rng.randrange(n*n) for _ in range(3))
+            a, b, cell = (rng.randrange(n * n) for _ in range(3))
             cost = rng.randrange(10)
         else:
             # Choose traversable endpoints at opposite corners. Alternate diagonals.
             edge = max(n // 10, 1)
+
             def endpoint(flip_r, flip_c):
-                for _ in range(n*n*2):
+                for _ in range(n * n * 2):
                     r, c = rng.randrange(edge), rng.randrange(edge)
                     t = (n - r - 1 if flip_r else r) * n + (n - c - 1 if flip_c else c)
                     if terrain[t]:
                         return t
                 return 0
+
             a = endpoint(False, i % 2)
             b = endpoint(True, 1 - i % 2)
             cell = (n // 2) * n + n // 2
@@ -98,13 +101,19 @@ def telemetry(stream, n, count, seed, skew=False):
             else:
                 a[3] += 1
             a[4] = max(a[4], a[0] - a[5])
-    return b"".join((" ".join(map(str, [k, *rows[k][:5]])) + "\n").encode()
-                     for k in sorted(rows)) + b".\n"
+    return (
+        b"".join(
+            (" ".join(map(str, [k, *rows[k][:5]])) + "\n").encode()
+            for k in sorted(rows)
+        )
+        + b".\n"
+    )
 
 
 def digest(path):
     with open(path, "rb") as f:
         import hashlib
+
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
@@ -123,14 +132,22 @@ def prepare(names, seed=SEED):
                 f.write(data)
             else:
                 expected = telemetry(f, n, count, seed, typ == "H")
-        info[name] = dict(seed=seed, kind=typ, size=n, units=count, bytes=file.stat().st_size,
-                          input=digest(file), output=sha256(expected).hexdigest(),
-                          answers=expected.decode().splitlines()[:-1] if typ=="R" else None)
+        info[name] = dict(
+            seed=seed,
+            kind=typ,
+            size=n,
+            units=count,
+            bytes=file.stat().st_size,
+            input=digest(file),
+            output=sha256(expected).hexdigest(),
+            answers=expected.decode().splitlines()[:-1] if typ == "R" else None,
+        )
         print(name, file.stat().st_size, info[name]["answers"], flush=True)
-    (DATA/"manifest.json").write_text(json.dumps(info, indent=2))
+    (DATA / "manifest.json").write_text(json.dumps(info, indent=2))
     return info
 
 
 if __name__ == "__main__":
     import sys
+
     prepare(sys.argv[1:] or list(CASES)[:-1])
